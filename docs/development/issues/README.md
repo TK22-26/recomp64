@@ -2,11 +2,14 @@
 
 This index records issues affecting the catalog, data refresh and published site.
 
+The [first release](https://github.com/TK22-26/recomp64/commit/e9e2afe4df78a5396b2508242f3b3d0122f514bb) reached [GitHub Pages](https://tk22-26.github.io/recomp64/) on December 12, 2026 UTC. The [first workflow run](https://github.com/TK22-26/recomp64/actions/runs/48933378656) refreshed the live data and deployed a validated snapshot. Browser checks on the public URL covered 388 detail views and covers, 344 repository links across the game pages, and 15 screen widths. The checks confirmed link destinations in the page markup. They do not establish project completeness or playability.
+
 | Issue | Impact | Status |
 | --- | --- | --- |
-| [Controller cable and dot pattern](#controller-cable) | Visible header defect | Corrected and checked locally |
-| [Matching and search](#title-matching) | Missed or ambiguous project links | Covered by automated tests |
+| [Controller cable and dot pattern](#controller-cable) | Visible header defect | Released and visually verified on Pages |
+| [Matching and search](#title-matching) | Missed or ambiguous project links | Released and tested |
 | [Coverage and update limits](#coverage) | Possible false openings and stale data | Ongoing limitation |
+| [Project classification](#project-classification) | Mismatched project types | Released and checked on all 388 game pages |
 
 ## Controller cable
 
