@@ -1,0 +1,2340 @@
+[
+  {
+    "id": 1,
+    "title": "1080° Snowboarding",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 2,
+    "title": "64 de Hakken!! Tamagotchi: Minna de Tamagotchi World",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 3,
+    "title": "64 Hanafuda: Tenshi no Yakusoku",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 4,
+    "title": "64 Trump Collection: Alice no Waku Waku Trump World",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 5,
+    "title": "64 Ōzumō",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 6,
+    "title": "64 Ōzumō 2",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 7,
+    "title": "A Bug's Life",
+    "region": "NA",
+    "year": 1999,
+    "priority": 8
+  },
+  {
+    "id": 8,
+    "title": "Aero Fighters Assault",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 9,
+    "title": "AeroGauge",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 10,
+    "title": "AI Shogi 3",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 11,
+    "title": "Aidyn Chronicles: The First Mage",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 12,
+    "title": "Air Boarder 64",
+    "region": "PAL",
+    "year": 1998
+  },
+  {
+    "id": 13,
+    "title": "All Star Tennis '99",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 14,
+    "title": "All-Star Baseball 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 15,
+    "title": "All-Star Baseball 2001",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 16,
+    "title": "All-Star Baseball 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 17,
+    "title": "Armorines: Project S.W.A.R.M.",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 18,
+    "title": "Army Men: Air Combat",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 19,
+    "title": "Army Men: Sarge's Heroes",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 20,
+    "title": "Army Men: Sarge's Heroes 2",
+    "region": "NA",
+    "year": 2000,
+    "priority": 9
+  },
+  {
+    "id": 21,
+    "title": "Asteroids Hyper 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 22,
+    "title": "Automobili Lamborghini",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 23,
+    "title": "Bakuretsu Muteki Bangaiō",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 24,
+    "title": "Bakushō Jinsei 64: Mezase! Resort Ō",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 25,
+    "title": "Banjo-Kazooie",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 26,
+    "title": "Banjo-Tooie",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 27,
+    "title": "Bass Masters 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 28,
+    "title": "Bass Rush: ECOGEAR PowerWorm Championship",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 29,
+    "title": "Batman Beyond: Return of the Joker",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 30,
+    "title": "BattleTanx",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 31,
+    "title": "BattleTanx: Global Assault",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 32,
+    "title": "Battlezone: Rise of the Black Dogs",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 33,
+    "title": "Beetle Adventure Racing!",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 34,
+    "title": "Big Mountain 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 35,
+    "title": "Bio F.R.E.A.K.S.",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 36,
+    "title": "Blast Corps",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 37,
+    "title": "Blues Brothers 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 38,
+    "title": "Body Harvest",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 39,
+    "title": "Bomberman 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 40,
+    "title": "Bomberman 64 (Japan, 2001)",
+    "region": "JP",
+    "year": 2001
+  },
+  {
+    "id": 41,
+    "title": "Bomberman 64: The Second Attack!",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 42,
+    "title": "Bomberman Hero",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 43,
+    "title": "Bottom of the 9th",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 44,
+    "title": "Brunswick Circuit Pro Bowling",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 45,
+    "title": "Buck Bumble",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 46,
+    "title": "Bust-A-Move 2 Arcade Edition",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 47,
+    "title": "Bust-A-Move 3 DX",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 48,
+    "title": "California Speed",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 49,
+    "title": "Carmageddon 64",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 50,
+    "title": "Castlevania",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 51,
+    "title": "Castlevania: Legacy of Darkness",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 52,
+    "title": "Centre Court Tennis",
+    "region": "PAL",
+    "year": 1999
+  },
+  {
+    "id": 53,
+    "title": "Chameleon Twist",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 54,
+    "title": "Chameleon Twist 2",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 55,
+    "title": "Charlie Blast's Territory",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 56,
+    "title": "Chopper Attack",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 57,
+    "title": "Choro Q 64 2: Hachamecha Grand Prix Race",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 58,
+    "title": "Chōkūkan Night: Pro Yakyū King",
+    "region": "JP",
+    "year": 1996
+  },
+  {
+    "id": 59,
+    "title": "Chōkūkan Night: Pro Yakyū King 2",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 60,
+    "title": "ClayFighter 63⅓",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 61,
+    "title": "ClayFighter: Sculptor's Cut",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 62,
+    "title": "Command & Conquer",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 63,
+    "title": "Conker's Bad Fur Day",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 64,
+    "title": "Cruis'n Exotica",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 65,
+    "title": "Cruis'n USA",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 66,
+    "title": "Cruis'n World",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 67,
+    "title": "Custom Robo",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 68,
+    "title": "Custom Robo V2",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 69,
+    "title": "CyberTiger",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 70,
+    "title": "Daikatana",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 71,
+    "title": "Dance Dance Revolution Disney Dancing Museum",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 72,
+    "title": "Dark Rift",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 73,
+    "title": "Deadly Arts (G.A.S.P!! Fighters' NEXTream)",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 74,
+    "title": "Densha de Go! 64",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 75,
+    "title": "Derby Stallion 64",
+    "region": "JP",
+    "year": 2001
+  },
+  {
+    "id": 76,
+    "title": "Destruction Derby 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 77,
+    "title": "Dezaemon 3D",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 78,
+    "title": "Diddy Kong Racing",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 79,
+    "title": "Donald Duck: Goin' Quackers",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 80,
+    "title": "Donkey Kong 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 81,
+    "title": "Doom 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 82,
+    "title": "Doraemon 2: Nobita to Hikari no Shinden",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 83,
+    "title": "Doraemon 3: Nobita no Machi SOS!",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 84,
+    "title": "Doraemon: Nobita to Mittsu no Seireiseki",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 85,
+    "title": "Dr. Mario 64",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 86,
+    "title": "Dual Heroes",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 87,
+    "title": "Duck Dodgers Starring Daffy Duck",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 88,
+    "title": "Duke Nukem 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 89,
+    "title": "Duke Nukem: Zero Hour",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 90,
+    "title": "Dōbutsu no Mori (Animal Forest)",
+    "region": "JP",
+    "year": 2001
+  },
+  {
+    "id": 91,
+    "title": "Earthworm Jim 3D",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 92,
+    "title": "ECW Hardcore Revolution",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 93,
+    "title": "Eiko no Saint Andrews",
+    "region": "JP",
+    "year": 1996
+  },
+  {
+    "id": 94,
+    "title": "Excitebike 64",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 95,
+    "title": "Extreme-G",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 96,
+    "title": "Extreme-G 2",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 97,
+    "title": "F-1 World Grand Prix",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 98,
+    "title": "F-1 World Grand Prix II",
+    "region": "PAL",
+    "year": 1999
+  },
+  {
+    "id": 99,
+    "title": "F-Zero X",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 100,
+    "title": "F1 Pole Position 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 101,
+    "title": "F1 Racing Championship",
+    "region": "PAL",
+    "year": 2000
+  },
+  {
+    "id": 102,
+    "title": "Famista 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 103,
+    "title": "FIFA 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 104,
+    "title": "FIFA Soccer 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 105,
+    "title": "FIFA: Road to World Cup 98",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 106,
+    "title": "Fighter Destiny 2",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 107,
+    "title": "Fighters Destiny",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 108,
+    "title": "Fighting Force 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 109,
+    "title": "Flying Dragon",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 110,
+    "title": "Forsaken 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 111,
+    "title": "Fox Sports College Hoops '99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 112,
+    "title": "Fushigi no Dungeon: Fūrai no Shiren 2: Oni Shūrai! Shiren-jō!",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 113,
+    "title": "Gauntlet Legends",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 114,
+    "title": "Getter Love!!",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 115,
+    "title": "Gex 3: Deep Cover Gecko",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 116,
+    "title": "Gex 64: Enter the Gecko",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 117,
+    "title": "Glover",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 118,
+    "title": "Goemon Mononoke Sugoroku",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 119,
+    "title": "Goemon's Great Adventure",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 120,
+    "title": "Golden Nugget 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 121,
+    "title": "GoldenEye 007",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 122,
+    "title": "GT 64: Championship Edition",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 123,
+    "title": "Hamster Monogatari 64",
+    "region": "JP",
+    "year": 2001
+  },
+  {
+    "id": 124,
+    "title": "Harukanaru Augusta Masters '98",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 125,
+    "title": "Harvest Moon 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 126,
+    "title": "Heiwa Pachinko World 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 127,
+    "title": "Hercules: The Legendary Journeys",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 128,
+    "title": "Hexen",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 129,
+    "title": "Hey You, Pikachu!",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 130,
+    "title": "Hot Wheels Turbo Racing",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 131,
+    "title": "Hybrid Heaven",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 132,
+    "title": "Hydro Thunder",
+    "region": "NA",
+    "year": 2000,
+    "priority": 2
+  },
+  {
+    "id": 133,
+    "title": "Ide Yosuke no Mahjong Juku",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 134,
+    "title": "Iggy's Reckin' Balls",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 135,
+    "title": "In-Fisherman Bass Hunter 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 136,
+    "title": "Indiana Jones and the Infernal Machine",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 137,
+    "title": "Indy Racing 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 138,
+    "title": "International Superstar Soccer '98",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 139,
+    "title": "International Superstar Soccer 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 140,
+    "title": "International Superstar Soccer 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 141,
+    "title": "International Track & Field 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 142,
+    "title": "Itoi Shigesato no Bass Tsuri No. 1 Kettehan!",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 143,
+    "title": "J-League Dynamite Soccer 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 144,
+    "title": "J-League Eleven Beat 1997",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 145,
+    "title": "J-League Tactics Soccer",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 146,
+    "title": "J. League Live 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 147,
+    "title": "Jango Simulation Mahjong-do 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 148,
+    "title": "Jeopardy!",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 149,
+    "title": "Jeremy McGrath Supercross 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 150,
+    "title": "Jet Force Gemini",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 151,
+    "title": "Jikkyō GI Stable",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 152,
+    "title": "Jikkyō J-League Perfect Striker",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 153,
+    "title": "Jikkyō Powerful Pro Yakyu Basic-ban 2001",
+    "region": "JP",
+    "year": 2001
+  },
+  {
+    "id": 154,
+    "title": "Jikkyō Powerful Pro Yakyū 2000",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 155,
+    "title": "Jikkyō Powerful Pro Yakyū 4",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 156,
+    "title": "Jikkyō Powerful Pro Yakyū 5",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 157,
+    "title": "Jikkyō Powerful Pro Yakyū 6",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 158,
+    "title": "Jinsei Game 64",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 159,
+    "title": "Ken Griffey Jr.'s Slugfest",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 160,
+    "title": "Killer Instinct Gold",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 161,
+    "title": "Kiratto Kaiketsu! 64 Tanteidan",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 162,
+    "title": "Kirby 64: The Crystal Shards",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 163,
+    "title": "Knife Edge: Nose Gunner",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 164,
+    "title": "Knockout Kings 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 165,
+    "title": "Kobe Bryant in NBA Courtside",
+    "region": "NA",
+    "year": 1998,
+    "priority": 3
+  },
+  {
+    "id": 166,
+    "title": "Last Legion UX",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 167,
+    "title": "LEGO Racers",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 168,
+    "title": "Lode Runner 3-D",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 169,
+    "title": "Mace: The Dark Age",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 170,
+    "title": "Madden Football 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 171,
+    "title": "Madden NFL 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 172,
+    "title": "Madden NFL 2001",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 173,
+    "title": "Madden NFL 2002",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 174,
+    "title": "Madden NFL 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 175,
+    "title": "Magical Tetris Challenge",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 176,
+    "title": "Mahjong 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 177,
+    "title": "Mahjong Horoki Classic",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 178,
+    "title": "Mahjong Master",
+    "region": "JP",
+    "year": 1996
+  },
+  {
+    "id": 179,
+    "title": "Major League Baseball Featuring Ken Griffey Jr.",
+    "region": "NA",
+    "year": 1998,
+    "priority": 6
+  },
+  {
+    "id": 180,
+    "title": "Mario Golf",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 181,
+    "title": "Mario Kart 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 182,
+    "title": "Mario no Photopi",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 183,
+    "title": "Mario Party",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 184,
+    "title": "Mario Party 2",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 185,
+    "title": "Mario Party 3",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 186,
+    "title": "Mario Tennis",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 187,
+    "title": "Mega Man 64",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 188,
+    "title": "Mia Hamm Soccer 64",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 189,
+    "title": "Mickey's Speedway USA",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 190,
+    "title": "Micro Machines 64 Turbo",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 191,
+    "title": "Midway's Greatest Arcade Hits: Volume 1",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 192,
+    "title": "Mike Piazza's Strike Zone",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 193,
+    "title": "Milo's Astro Lanes",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 194,
+    "title": "Mischief Makers",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 195,
+    "title": "Mission: Impossible",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 196,
+    "title": "Monaco Grand Prix",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 197,
+    "title": "Monopoly",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 198,
+    "title": "Monster Truck Madness 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 199,
+    "title": "Morita Shogi 64",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 200,
+    "title": "Mortal Kombat 4",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 201,
+    "title": "Mortal Kombat Mythologies: Sub-Zero",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 202,
+    "title": "Mortal Kombat Trilogy",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 203,
+    "title": "MRC: Multi-Racing Championship",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 204,
+    "title": "Ms. Pac-Man Maze Madness",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 205,
+    "title": "Mystical Ninja Starring Goemon",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 206,
+    "title": "Nagano Winter Olympics '98",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 207,
+    "title": "Namco Museum 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 208,
+    "title": "NASCAR '99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 209,
+    "title": "NASCAR 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 210,
+    "title": "NBA Courtside 2 Featuring Kobe Bryant",
+    "region": "NA",
+    "year": 1999,
+    "priority": 10
+  },
+  {
+    "id": 211,
+    "title": "NBA Hangtime",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 212,
+    "title": "NBA In The Zone '98",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 213,
+    "title": "NBA In The Zone '99",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 214,
+    "title": "NBA In The Zone 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 215,
+    "title": "NBA Jam 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 216,
+    "title": "NBA Jam 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 217,
+    "title": "NBA Live 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 218,
+    "title": "NBA Live 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 219,
+    "title": "NBA Showtime: NBA on NBC",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 220,
+    "title": "Neon Genesis Evangelion",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 221,
+    "title": "NFL Blitz",
+    "region": "NA",
+    "year": 1998,
+    "priority": 1
+  },
+  {
+    "id": 222,
+    "title": "NFL Blitz 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 223,
+    "title": "NFL Blitz 2001",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 224,
+    "title": "NFL Blitz Special Edition",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 225,
+    "title": "NFL QB Club 2001",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 226,
+    "title": "NFL Quarterback Club 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 227,
+    "title": "NFL Quarterback Club 98",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 228,
+    "title": "NFL Quarterback Club 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 229,
+    "title": "NHL 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 230,
+    "title": "NHL Blades of Steel '99",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 231,
+    "title": "NHL Breakaway 98",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 232,
+    "title": "NHL Breakaway 99",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 233,
+    "title": "Nightmare Creatures",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 234,
+    "title": "Nintama Rantarō 64 Game Gallery",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 235,
+    "title": "Nuclear Strike 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 236,
+    "title": "Nushi Tsuri 64",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 237,
+    "title": "Nushi Tsuri 64: Shiokaze Ninotte",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 238,
+    "title": "Off Road Challenge",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 239,
+    "title": "Ogre Battle 64: Person of Lordly Caliber",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 240,
+    "title": "Olympic Hockey '98",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 241,
+    "title": "Onegai Monsters",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 242,
+    "title": "Pachinko 365 Nichi",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 243,
+    "title": "Paper Mario",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 244,
+    "title": "Paperboy",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 245,
+    "title": "Parlor! Pro 64: Pachinko Jikki Simulation",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 246,
+    "title": "PD Ultraman Battle Collection 64",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 247,
+    "title": "Penny Racers",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 248,
+    "title": "Perfect Dark",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 249,
+    "title": "PGA European Tour Golf",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 250,
+    "title": "Pilotwings 64",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 251,
+    "title": "Pocket Monsters Stadium",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 252,
+    "title": "Pokémon Puzzle League",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 253,
+    "title": "Pokémon Snap",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 254,
+    "title": "Pokémon Stadium",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 255,
+    "title": "Pokémon Stadium 2",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 256,
+    "title": "Polaris SnoCross",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 257,
+    "title": "Power League 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 258,
+    "title": "Power Rangers Lightspeed Rescue",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 259,
+    "title": "Premier Manager 64",
+    "region": "PAL",
+    "year": 1999
+  },
+  {
+    "id": 260,
+    "title": "Pro Mahjong Kiwame 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 261,
+    "title": "Pro Shinan Mahjong Tsuwamono 64: Jansō Battle ni Chōsen",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 262,
+    "title": "Puyo Puyo Sun 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 263,
+    "title": "Puyo Puyo~n Party",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 264,
+    "title": "Quake 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 265,
+    "title": "Quake II",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 266,
+    "title": "Quest 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 267,
+    "title": "Rakugakids",
+    "region": "PAL",
+    "year": 1998
+  },
+  {
+    "id": 268,
+    "title": "Rally Challenge 2000",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 269,
+    "title": "Rampage 2: Universal Tour",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 270,
+    "title": "Rampage World Tour",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 271,
+    "title": "Rat Attack!",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 272,
+    "title": "Rayman 2: The Great Escape",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 273,
+    "title": "Razor Freestyle Scooter",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 274,
+    "title": "Re-Volt",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 275,
+    "title": "Ready 2 Rumble Boxing",
+    "region": "NA",
+    "year": 1999,
+    "priority": 5
+  },
+  {
+    "id": 276,
+    "title": "Ready 2 Rumble Boxing: Round 2",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 277,
+    "title": "Resident Evil 2",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 278,
+    "title": "Ridge Racer 64",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 279,
+    "title": "Road Rash 64",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 280,
+    "title": "Roadsters",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 281,
+    "title": "Robot Ponkottsu 64: Nanatsu no Umi no Caramel",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 282,
+    "title": "Robotron 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 283,
+    "title": "Rocket: Robot on Wheels",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 284,
+    "title": "Rugrats in Paris - The Movie",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 285,
+    "title": "Rugrats: Scavenger Hunt",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 286,
+    "title": "Rush 2: Extreme Racing USA",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 287,
+    "title": "S.C.A.R.S.",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 288,
+    "title": "S.D. Hiryū no Ken Densetsu",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 289,
+    "title": "Saikyō Habu Shōgi",
+    "region": "JP",
+    "year": 1996
+  },
+  {
+    "id": 290,
+    "title": "San Francisco Rush 2049",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 291,
+    "title": "San Francisco Rush: Extreme Racing",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 292,
+    "title": "Scooby-Doo! Classic Creep Capers",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 293,
+    "title": "Sesame Street: Elmo's Letter Adventure",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 294,
+    "title": "Sesame Street: Elmo's Number Journey",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 295,
+    "title": "Shadow Man",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 296,
+    "title": "Shadowgate 64: Trials of the Four Towers",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 297,
+    "title": "Shin Nippon Pro Wrestling: Toukon Road - Brave Spirits",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 298,
+    "title": "Shin Nippon Pro Wrestling: Toukon Road 2- Next Generation",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 299,
+    "title": "Sim City 2000",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 300,
+    "title": "Sin and Punishment",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 301,
+    "title": "Snowboard Kids",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 302,
+    "title": "Snowboard Kids 2",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 303,
+    "title": "South Park",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 304,
+    "title": "South Park Rally",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 305,
+    "title": "South Park: Chef's Luv Shack",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 306,
+    "title": "Space Invaders",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 307,
+    "title": "Space Station Silicon Valley",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 308,
+    "title": "Spider-Man",
+    "region": "NA",
+    "year": 2000,
+    "priority": 4
+  },
+  {
+    "id": 309,
+    "title": "Star Fox 64",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 310,
+    "title": "Star Soldier: Vanishing Earth",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 311,
+    "title": "Star Wars Episode I: Battle for Naboo",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 312,
+    "title": "Star Wars Episode I: Racer",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 313,
+    "title": "Star Wars: Rogue Squadron",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 314,
+    "title": "Star Wars: Shadows of the Empire",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 315,
+    "title": "StarCraft 64",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 316,
+    "title": "Starshot: Space Circus Fever",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 317,
+    "title": "Stunt Racer 64",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 318,
+    "title": "Super B-Daman: Battle Phoenix 64",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 319,
+    "title": "Super Bowling",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 320,
+    "title": "Super Mario 64",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 321,
+    "title": "Super Robot Spirits",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 322,
+    "title": "Super Robot Taisen 64",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 323,
+    "title": "Super Smash Bros.",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 324,
+    "title": "Supercross 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 325,
+    "title": "Superman: The New Superman Adventures",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 326,
+    "title": "Susume! Taisen Puzzle Dama: Tōkon! Marutama Chō",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 327,
+    "title": "Tarzan",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 328,
+    "title": "Taz Express",
+    "region": "PAL",
+    "year": 2000
+  },
+  {
+    "id": 329,
+    "title": "Tetris 64",
+    "region": "JP",
+    "year": 1998
+  },
+  {
+    "id": 330,
+    "title": "Tetrisphere",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 331,
+    "title": "The Legend of Zelda: Majora's Mask",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 332,
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 333,
+    "title": "The New Tetris",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 334,
+    "title": "The Powerpuff Girls: Chemical X-Traction",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 335,
+    "title": "The World Is Not Enough",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 336,
+    "title": "Tigger's Honey Hunt",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 337,
+    "title": "Tom and Jerry in Fists of Furry",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 338,
+    "title": "Tom Clancy's Rainbow Six",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 339,
+    "title": "Tonic Trouble",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 340,
+    "title": "Tony Hawk's Pro Skater",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 341,
+    "title": "Tony Hawk's Pro Skater 2",
+    "region": "NA",
+    "year": 2001
+  },
+  {
+    "id": 342,
+    "title": "Tony Hawk's Pro Skater 3",
+    "region": "NA",
+    "year": 2002
+  },
+  {
+    "id": 343,
+    "title": "Top Gear Hyper-Bike",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 344,
+    "title": "Top Gear Overdrive",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 345,
+    "title": "Top Gear Rally",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 346,
+    "title": "Top Gear Rally 2",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 347,
+    "title": "Toy Story 2: Buzz Lightyear to the Rescue!",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 348,
+    "title": "Transformers: Beast Wars Transmetals",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 349,
+    "title": "Triple Play 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 350,
+    "title": "Turok 2: Seeds of Evil",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 351,
+    "title": "Turok 3: Shadow of Oblivion",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 352,
+    "title": "Turok: Dinosaur Hunter",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 353,
+    "title": "Turok: Rage Wars",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 354,
+    "title": "Twisted Edge Extreme Snowboarding",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 355,
+    "title": "Ucchan Nanchan no Hono no Challenge: Denryu Ira Ira Bo",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 356,
+    "title": "V-Rally: Edition '99",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 357,
+    "title": "Vigilante 8",
+    "region": "NA",
+    "year": 1999,
+    "priority": 7
+  },
+  {
+    "id": 358,
+    "title": "Vigilante 8: 2nd Offense",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 359,
+    "title": "Virtual Chess 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 360,
+    "title": "Virtual Pool 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 361,
+    "title": "Virtual Pro Wrestling 2: Ōdō Keishō",
+    "region": "JP",
+    "year": 2000
+  },
+  {
+    "id": 362,
+    "title": "Virtual Pro Wrestling 64",
+    "region": "JP",
+    "year": 1997
+  },
+  {
+    "id": 363,
+    "title": "Waialae Country Club: True Golf Classics",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 364,
+    "title": "War Gods",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 365,
+    "title": "Wave Race 64",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 366,
+    "title": "Wayne Gretzky's 3D Hockey",
+    "region": "NA",
+    "year": 1996
+  },
+  {
+    "id": 367,
+    "title": "Wayne Gretzky's 3D Hockey '98",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 368,
+    "title": "WCW Backstage Assault",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 369,
+    "title": "WCW Mayhem",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 370,
+    "title": "WCW Nitro",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 371,
+    "title": "WCW vs. nWo: World Tour",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 372,
+    "title": "WCW/nWo Revenge",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 373,
+    "title": "Wetrix",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 374,
+    "title": "Wheel of Fortune",
+    "region": "NA",
+    "year": 1997
+  },
+  {
+    "id": 375,
+    "title": "WinBack: Covert Operations",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 376,
+    "title": "Wipeout 64",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 377,
+    "title": "Wonder Project J2: Koruro no Mori no Josette",
+    "region": "JP",
+    "year": 1996
+  },
+  {
+    "id": 378,
+    "title": "World Cup 98",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 379,
+    "title": "World Driver Championship",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 380,
+    "title": "Worms Armageddon",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 381,
+    "title": "WWF Attitude",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 382,
+    "title": "WWF No Mercy",
+    "region": "NA",
+    "year": 2000
+  },
+  {
+    "id": 383,
+    "title": "WWF War Zone",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 384,
+    "title": "WWF WrestleMania 2000",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 385,
+    "title": "Xena: Warrior Princess: The Talisman of Fate",
+    "region": "NA",
+    "year": 1999
+  },
+  {
+    "id": 386,
+    "title": "Yakochu II: Satsujin Koro",
+    "region": "JP",
+    "year": 1999
+  },
+  {
+    "id": 387,
+    "title": "Yoshi's Story",
+    "region": "NA",
+    "year": 1998
+  },
+  {
+    "id": 388,
+    "title": "Zool: Majū Tsukai Densetsu",
+    "region": "JP",
+    "year": 1999
+  }
+]

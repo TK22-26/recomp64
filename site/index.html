@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the full retail Nintendo 64 catalog. Find recompilation, decompilation and port projects, their repositories, and games that may be open to start.">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Recomp64 · Nintendo 64 Catalog</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#search" class="skip">Skip to search</a>
+  <header>
+    <div class="wrap nav">
+      <a href="./" class="brand" id="brand"><img src="assets/mark.svg" width="42" height="40" alt="">Recomp<span>64</span></a>
+      <nav aria-label="Main">
+        <button type="button" id="home" aria-pressed="true">Catalog</button>
+        <button type="button" id="saved" aria-pressed="false"><i data-icon="bookmark"></i>Saved<span id="savedCount"></span></button>
+        <button type="button" id="about"><i data-icon="info"></i>About</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="wrap hero">
+        <div>
+          <h1>Nintendo 64 Catalog</h1>
+          <p id="summary">Track recompilations, decompilations, and ports across all 388 retail games.</p>
+          <div class="updated"><i data-icon="refresh"></i><span id="updated">Checking data…</span><span id="cadence"></span></div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="dots"></div>
+          <svg class="controller" viewBox="0 0 382.5 305" fill="none">
+            <defs>
+              <clipPath id="shell"><path d="M10 187 Q18 124 61 69 Q87 20 152 29 L178 32 L189 18 Q251 12 307 43 L310 61 Q380 79 374 130 Q372 139 366 153 Q351 238 317 274 Q296 294 282 273 Q278 236 283 179 Q279 173 248 169 Q236 168 227 181 Q215 193 199 220 Q155 298 129 296 Q111 294 110 264 Q104 218 129 141 Q123 137 106 135 Q82 191 46 213 Q6 235 10 187 Z"/></clipPath>
+              <path id="cord" d="M262 31 C410 -42 448 171 602 98 S795 69 989 163 S1300 120 1720 235 S2410 294 2710 317 L9000 867"/>
+              <linearGradient id="rubber" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#343637"/><stop offset="1" stop-color="#1a1b1d"/></linearGradient>
+            </defs>
+            <use href="#cord" stroke="url(#rubber)" stroke-width="8.6"/>
+            <use href="#cord" stroke="#656565" stroke-width="1.8" opacity=".5" transform="translate(0 -1.8)"/>
+            <image width="382.5" height="305" href="assets/controller.webp" clip-path="url(#shell)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <section class="wrap catalog" aria-label="Games">
+      <div id="tabs" class="tabs" role="group" aria-label="Project coverage"></div>
+      <div class="toolbar">
+        <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search games, projects, or owners" autocomplete="off" aria-label="Search games, projects, or repository owners" aria-keyshortcuts="/"><kbd>/</kbd></label>
+        <div class="tools">
+          <button id="filter" class="control" aria-haspopup="dialog"><i data-icon="filter"></i>Filters<span id="filterCount"></span></button>
+          <label class="control sort"><i data-icon="sort"></i><select aria-label="Sort games" id="sort">
+            <option value="stars">Most starred</option>
+            <option value="recent">Last push</option>
+            <option value="projects">Most projects</option>
+            <option value="az">Title A–Z</option>
+            <option value="za">Title Z–A</option>
+            <option value="newest">Newest games</option>
+            <option value="oldest">Oldest games</option>
+            <option value="priority">Priority picks</option>
+          </select><i data-icon="down"></i></label>
+          <div class="views" role="group" aria-label="Display">
+            <button type="button" title="Grid view" aria-label="Grid view" id="grid" aria-pressed="true"><i data-icon="grid"></i></button>
+            <button type="button" title="List view" aria-label="List view" id="list" aria-pressed="false"><i data-icon="list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="context"></div>
+      <div class="sr" id="results" role="status"></div>
+      <div id="games" class="grid"></div>
+      <noscript>Enable JavaScript to browse and filter the game catalog.</noscript>
+      <div class="more" id="more"></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Recomp64 <b>/</b> Independent community catalog</span><button id="sources">Sources &amp; methodology <i data-icon="arrow"></i></button></div></footer>
+  <dialog id="panel" aria-labelledby="panelTitle"></dialog>
+  <div role="status" id="toast" class="toast"></div>
+</body>
+</html>

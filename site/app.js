@@ -1,0 +1,350 @@
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const paths = {
+    info: "M12 11v5m0-9v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+    bookmark: "M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z",
+    refresh: "M21 5v6h-6M3 19v-6h6M4 9a8.6 8.6 0 0 1 14.6-3l2.4 5M3 13l2.4 5A8.6 8.6 0 0 0 20 15",
+    search: "M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0M16 16l5 5",
+    filter: "M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+    sort: "M4 6h12M4 11h8M4 16h5m9-6v10m-3.5-3.5L18 20l3.5-3.5",
+    grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    list: "M8 5h13M8 12h13M8 19h13M3 5h.7M3 12h.7M3 19h.7",
+    down: "m6 9 6 6 6-6", arrow: "M5 12h14m-6-6 6 6-6 6", out: "M6 18 18 6M7 6h11v11",
+    close: "m6 6 12 12M18 6 6 18", check: "m4 12 5 5L20 6",
+    link: "M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2M6 11l-2 2a5 5 0 0 0 7 7l2-2",
+    star: "m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z",
+    repo: "M5 18V5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1 0-4h12M9 3v8l2.5-2 2.5 2V3",
+    plus: "M5 12h14m-7-7v14"
+  };
+  const icon = (name, fill=false) => `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="${fill ? "currentColor" : "none"}"><path d="${paths[name]}"/></svg>`;
+  document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icon(el.dataset.icon));
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fold = text => text.replaceAll("⅓","13").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const ext = (url, label, cls="") => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon("out")}</a>`;
+  const fmt = (date, includeTime=false) => new Date(date).toLocaleString("en-US", {
+    month:"short",day:"numeric",year:"numeric",...(includeTime ? {hour:"numeric",minute:"2-digit",timeZoneName:"short"} : {})
+  });
+  const region = {NA: "North America", JP: "Japan only", PAL: "PAL, no NA release"};
+  const types = {recomp:"Recomp",decomp:"Decomp",port:"Port"};
+  const labels = {all:"All games",tracked:"With projects",open:"Open candidates", gap:"No known recomp", help:"Help wanted"};
+  const panel = $("panel");
+  if (window.CATALOG?.games?.length !== 388) {
+    $("updated").textContent = "Data unavailable";
+    $("games").textContent = "The catalog could not load. Check that catalog.js is beside index.html and reload.";
+    return;
+  }
+  let {games,checked} = window.CATALOG;
+  const unique = list => [...new Set(list)];
+  const titles = {90:"Animal Forest", 121:"GoldenEye", 322:"Super Robot Wars 64", 325:"Superman 64", 300:"Tsumi to Batsu",47:"Bust-A-Move 99",5:"64 Oozumou",6:"64 Oozumou 2",309:"Lylat Wars",150:"Star Twins", 331:"Zelda MM",332:"Zelda OOT",320:"SM64",181:"MK64",78:"DKR",80:"DK64"};
+  function prepare(g) {
+    g.linked = g.projects.filter(p => !p.unavailable);
+    g.owners = unique(g.linked.map(p => p.repo.split("/")[0]));
+    g.kinds = Object.keys(types).filter(k => g.projects.some(p => p.kind === k));
+    g.open = g.projects.length === 0;
+    g.gap = !g.open && !g.kinds.includes("recomp");
+    g.help = g.linked.reduce((n,p)=>n+(p.tasks?.length || 0),0);
+    g.stars = g.linked.reduce((sum,p) => sum+p.stars,0);
+    g.recent = Math.max(0,...g.linked.map(p=>Date.parse(p.pushed)||0));
+    g.terms = [g.title,titles[g.id],g.cover.split(" (")[0],...g.projects.map(p=>p.repo)].filter(Boolean).map(fold);
+    g.slug = g.title.replaceAll("⅓","13").normalize("NFKD").replace(/\p{M}|['’]/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+  }
+  games.forEach(prepare);
+  let persistent = true;
+  function read(key, fallback) {
+    try {return JSON.parse(localStorage.getItem("recomp64."+key)) ?? fallback;}
+    catch {persistent=false; return fallback;}
+  }
+  function write(key, value) {
+    try {localStorage.setItem("recomp64."+key,JSON.stringify(value));}
+    catch {persistent=false;}
+  }
+  const saved = new Set(read("saved",[]));
+  let library=false, tab="all", view=read("view","grid")==="list"?"list":"grid";
+  const blank = () => ({region:"",kind:"",year:"",priority:false});
+  let filters=blank(), limit=40, detail=null, timer, returnTo, originHash=false;
+  const belongs = (g, group) => group==="all" || (group==="tracked" ? g.linked.length>0 : g[group]);
+  const sorters = {
+    stars:(a,b)=>b.stars-a.stars, recent:(a,b)=>b.recent-a.recent,
+    projects:(a,b)=>b.linked.length-a.linked.length, az:(a,b)=>a.id-b.id, za:(a,b)=>b.id-a.id,
+    newest:(a,b)=>b.year-a.year, oldest:(a,b)=>a.year-b.year,
+    priority:(a,b)=>(a.priority||999)-(b.priority||999)
+  };
+  const selected = (id, value) => $(id).setAttribute("aria-pressed",String(value));
+  const count = (n, word) => `${n} ${word}${n===1?"":"s"}`;
+  const asOf = () => {
+    $("updated").textContent = "Checked " + fmt(checked,true);
+    $("cadence").className="";
+    $("cadence").textContent = location.protocol==="file:" ? "Local preview" : "12-hour updates";
+    if (Date.now()-Date.parse(checked)>36*3600000) {
+      $("cadence").textContent = "Snapshot may be out of date";
+      $("cadence").className="stale";
+    }
+  };
+  asOf();
+  setInterval(asOf,3600000);
+  // Hosted tabs pick up the next deployment without resetting filters or interrupting a dialog.
+  let lastAttempt=0;
+  async function checkForChanges() {
+    if (document.hidden || panel.open || location.protocol==="file:" ||
+        Date.now()-Date.parse(checked)<11*3600000 || Date.now()-lastAttempt<600000) return;
+    lastAttempt=Date.now();
+    try {
+      const response=await fetch("catalog.js",{cache:"no-cache"});
+      if(!response.ok) return;
+      const source=(await response.text()).trim();
+      if(!source.startsWith("window.CATALOG=") || !source.endsWith(";")) return;
+      const next=JSON.parse(source.slice(15,-1));
+      if(panel.open || !(Date.parse(next.checked)>Date.parse(checked)) ||
+         next.games?.length!==games.length || next.games.some((g,i)=>g.id!==games[i].id || g.title!==games[i].title)) return;
+      next.games.forEach(prepare);
+      games=next.games; checked=next.checked;
+      asOf(); render(false); notice("Catalog updated");
+    } catch {
+      // Retain the visible snapshot and its timestamp when the connection drops.
+      asOf();
+    }
+  }
+  if (location.protocol!=="file:") {
+    setInterval(checkForChanges,900000);
+    document.addEventListener("visibilitychange", checkForChanges);
+    panel.addEventListener("close", checkForChanges);
+  }
+  function notice(text) {
+    clearTimeout(timer);
+    $("toast").textContent = text;
+    timer = setTimeout(()=>{$("toast").textContent="";},2500);
+  }
+  function badges(g) {
+    if(g.open) return '<span class="badge open">Open candidate</span>';
+    if(!g.linked.length || g.linked.every(p=>p.lead)) return '<span class="badge lead">Needs review</span>';
+    return g.kinds.map(k=>`<span class="badge ${k}">${types[k]}</span>`).join("");
+  }
+  function bookmark(g, full=false) {
+    const on = saved.has(g.id);
+    const label = on ? "Remove " + g.title + " from saved games" : "Save " + g.title;
+    return `<button class="save ${full?"control":""}" aria-label="${esc(label)}" title="${esc(label)}" data-save="${g.id}" aria-pressed="${on}">${icon("bookmark",on)}${full?(on?"Saved":"Save"):""}</button>`;
+  }
+  function covers(g) {
+    return `<div class="boxart ${g.region==="JP"?"japan":""}"><img src="assets/covers/${g.id}.webp" alt="" loading="lazy" decoding="async"></div>`;
+  }
+  function card(g) {
+    const owners = g.owners.slice(0,2).map(esc).join(", ");
+    return `<article class="game">
+      ${covers(g)}
+      <div class="identity">
+        <h2><a href="#game/${g.slug}" data-game="${g.id}">${esc(g.title)}</a></h2>
+        <div class="meta">${g.year}<b>·</b>${g.region}<b>·</b>${count(g.linked.length,"project")}</div>
+      </div>
+      <div class="badges">${badges(g)}${tab==="help"?`<span class="taskCount">${count(g.help,"task")}</span>`:""}</div>
+      <div class="owners">${owners || (g.open?"No listing":"To verify")} ${g.owners.length>2?`<small>+${g.owners.length-2}</small>`:""}</div>
+      <div class="last">${g.recent?fmt(g.recent):"—"}</div>
+      <div class="marker">${bookmark(g)}</div>
+    </article>`;
+  }
+  const matches = (g, f) => (!f.region || g.region===f.region) && (!f.kind || g.kinds.includes(f.kind)) &&
+    (!f.year || g.year===Number(f.year)) && (!f.priority || g.priority);
+  function searchPool(f) {
+    const query = $("search").value.trim().split(/\s+/).map(fold);
+    const phrase=query.join("");
+    const byTitle=query.length>1 && games.some(g=>g.terms[0].includes(phrase));
+    return games.filter(g => (!library || saved.has(g.id)) && matches(g,f) &&
+      (byTitle ? g.terms[0].includes(phrase) : query.every(q => g.terms.some(term => term.includes(q)))));
+  }
+  function render(reset=true) {
+    if(reset) limit=40;
+    const pool=searchPool(filters), order=$("sort").value;
+    const shown=pool.filter(g=>belongs(g,tab)).sort((a,b)=>sorters[order](a,b)||a.id-b.id);
+    selected("home",!library);
+    selected("saved",library);
+    $("savedCount").textContent=saved.size||"";
+    $("tabs").innerHTML=Object.entries(labels).map(([key,name])=>`<button data-tab="${key}" aria-pressed="${key===tab}">${name} <span>${pool.filter(g=>belongs(g,key)).length}</span></button>`).join("");
+    $("summary").textContent=library ? "Your bookmarked games, saved in this browser." : "Track recompilations, decompilations, and ports across all 388 retail games.";
+    document.querySelector("h1").textContent=library ? "Saved games" : "Nintendo 64 Catalog";
+    const active=Object.values(filters).filter(Boolean).length;
+    $("filterCount").textContent=active||"";
+    const tips={
+      open:"No project found in the sources checked. Verify before you start.",
+      gap:"Other work is listed, but no recompilation is recorded. Check with the existing teams first.",
+      help:"These games have unassigned issues labeled “help wanted” or “good first issue”. Check each issue before you start."
+    };
+    const marked=[region[filters.region],types[filters.kind],filters.year,filters.priority?"Priority picks":""].filter(Boolean);
+    const refine=active || $("search").value;
+    $("context").innerHTML=`${tips[tab]?`<span>${tips[tab]}</span>`:""}${refine?`<span>${count(shown.length,"game")}${marked.length?" · "+marked.join(" · "):""}</span><button data-reset>Clear filters</button>`:""}`;
+    selected("grid",view==="grid");
+    selected("list",view==="list");
+    $("results").textContent=count(shown.length, "game");
+    $("games").className=view;
+    $("games").innerHTML=(view==="list" && shown.length?'<div class="listHead"><span>Game</span><span>Project type</span><span>Repository owners</span><span>Latest push</span></div>':"")+shown.slice(0,limit).map(card).join("");
+    const noSaves=library&&!saved.size;
+    $("more").innerHTML=shown.length ? `<div>Showing ${Math.min(shown.length,limit)} of ${shown.length} games</div>${shown.length>limit?'<button class="control" data-more>Show more games '+icon("down")+'</button>':""}` :
+      `<div class="empty">${icon(noSaves?"bookmark":"search")}<h2>${noSaves?"No saved games yet":"No matching games"}</h2><p>${noSaves?"Use the bookmark beside a title to keep it here.":"Try a shorter search or change your filters."}</p><button class="control" data-empty>${noSaves?"Browse catalog":"Reset search"}</button></div>`;
+  }
+  function resetAll() {
+    filters=blank(); $("search").value=""; tab="all"; render();
+  }
+  function section(toSaved) {
+    library=toSaved;
+    resetAll();
+    window.scrollTo(0,0);
+  }
+  function show(html, cls) {
+    if (!panel.open) returnTo=document.activeElement;
+    panel.className=cls;
+    panel.innerHTML=`<button class="close" aria-label="Close" data-close autofocus>${icon("close")}</button>${html}`;
+    if(!panel.open) panel.showModal();
+    panel.scrollTop=0;
+  }
+  function closePanel() {
+    if(detail && originHash) {
+      originHash=false;
+      history.back();
+    } else {
+      if (detail) history.replaceState(null,"",location.href.split("#")[0]);
+      detail=null; panel.close();
+      document.title="Recomp64 · Nintendo 64 Catalog";
+    }
+  }
+  panel.addEventListener("cancel",e=>{e.preventDefault();closePanel()});
+  panel.addEventListener("close",()=>{
+    if(returnTo?.isConnected) returnTo.focus({preventScroll:true});
+  });
+  panel.addEventListener("click", e=>{
+    const r=panel.getBoundingClientRect();
+    if(e.target===panel && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) closePanel();
+  });
+  function filterPanel() {
+    const select = (key,title,options) => `<label>${title}<select class="control" name="${key}">${Object.entries(options).map(([v,t])=>`<option value="${v}" ${filters[key]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
+    const years=unique(games.map(g=>g.year)).sort();
+    show(`<h2 id="panelTitle">Filters</h2><form id="filterForm">
+        ${select("region","Release group",{"":"All release groups",...region})}
+        ${select("kind","Project type",{"":"All project types",recomp:"Recompilation",decomp:"Decompilation",port:"Port"})}
+        <label>Catalog year<select name="year" class="control"><option value="">All years</option>${years.map(y=>`<option ${String(y)===filters.year?"selected":""}>${y}</option>`).join("")}</select></label>
+        <label class="priority"><input type="checkbox" name="priority" ${filters.priority?"checked":""}>Priority picks only</label>
+        <div class="actions"><button type="button" id="clearForm">Reset</button><button class="primary" id="apply" type="submit">Apply</button></div>
+      </form>`,"small");
+    const form=$("filterForm");
+    const values=()=>({...Object.fromEntries(new FormData(form)),priority:form.elements.priority.checked});
+    const update=()=>{$("apply").textContent="Show "+count(searchPool(values()).filter(g=>belongs(g,tab)).length,"game")};
+    form.onchange=update;
+    $("clearForm").onclick=()=>{form.querySelectorAll("select").forEach(s=>s.value="");form.elements.priority.checked=false;update()};
+    form.onsubmit=e=>{e.preventDefault();filters=values();render();closePanel()};
+    update();
+  }
+  function project(p) {
+    const [owner,name]=p.repo.split("/");
+    const url="https://github.com/"+p.repo;
+    const heading=ext(url,owner+" / "+name,"repo");
+    if(p.unavailable) return `<li><b>${esc(p.repo)}</b><small>Previously listed · Repository unavailable</small></li>`;
+    const issues=ext(url+"/issues?q="+encodeURIComponent('is:open is:issue no:assignee'),"Unassigned issues");
+    return `<li>${heading}<div class="activity">
+      ${p.lead?'<strong>Possible match · Verify</strong>':""}
+      ${p.archived?"<strong>Archived</strong>":""}
+      ${p.pushed?`<span>Pushed ${fmt(p.pushed)}</span>`:""}
+      <span>${icon("star")} ${p.stars.toLocaleString("en-US")}</span>
+      ${!p.archived&&p.issues?issues:""}
+    </div></li>`;
+  }
+  function showGame(g) {
+    detail=g;
+    document.title=g.title+" · Recomp64";
+    const term=g.title.replace(" (Japan, 2001)","").split(" (")[0];
+    const search="https://github.com/search?type=repositories&q="+encodeURIComponent('"'+term+'" N64');
+    const hasLead=g.projects.some(p=>p.lead);
+    const info=g.open?"No public project was found in the sources checked. Search alternate titles and confirm with the community before starting.":
+      g.gap?"No recompilation is listed. Check with the teams below before starting one.":
+      hasLead?"Possible matches come from GitHub search. Check the repository to confirm the game and platform.":
+      "Check the repositories for current plans and unassigned issues. Contact the team before taking on work.";
+    const tasks=g.linked.flatMap(p=>(p.tasks || []).map(t=>`<li>${ext("https://github.com/"+p.repo+"/issues/"+t.number,t.title,"repo")}<small>${esc(p.repo)} #${t.number}</small></li>`)).join("");
+    const blocks=Object.entries(types).map(([key,name])=>{
+      const items=g.projects.filter(p=>p.kind===key);
+      return items.length?`<section><h3><span class="badge ${key}">${name}</span> ${items.length}</h3><ul>${items.map(project).join("")}</ul></section>`:"";
+    }).join("");
+    show(`<div class="gameHead">${covers(g)}<div><div class="meta">${g.year} · ${esc(region[g.region])}</div><h2 id="panelTitle">${esc(g.title)}</h2>
+      <div class="headControls">${bookmark(g,true)}<button data-copy class="control" aria-label="${location.protocol==="file:"?"Copy game title":"Copy link to this game"}">${icon("link")}${location.protocol==="file:"?"Copy title":"Copy link"}</button></div>
+    </div></div>
+    <div class="guidance"><strong>${g.open?"Open candidate":g.gap?"Possible recompilation opening":count(g.linked.length,"public project")}</strong>
+    <p>${info}</p>${ext(search,"Search GitHub")}</div>
+    ${tasks?`<section class="tasks"><h3>Help wanted · ${count(g.help,"unassigned issue")}</h3><ul>${tasks}</ul></section>`:""}
+    ${blocks}
+    <div class="fineprint">Checked ${fmt(checked,true)} · ${ext("https://recomp.fyi/games/n64","N64 tracker")}</div>`,"details");
+  }
+  function route() {
+    const g=games.find(v=>"#game/"+v.slug===location.hash);
+    if(g) showGame(g);
+    else {
+      originHash=false; detail=null;
+      if(panel.open) panel.close();
+      document.title="Recomp64 · Nintendo 64 Catalog";
+    }
+  }
+  function about() {
+    const n=unique(games.flatMap(g=>g.linked.map(p=>p.repo))).length;
+    show(`<h2 id="panelTitle">About Recomp64</h2>
+      <p>An independent index of 388 retail Nintendo 64 games. Browse North American, PAL and Japan-only titles, find a team or look for a game to start. The catalog excludes prototypes and aftermarket releases.</p>
+      <h3>Reading the catalog</h3>
+      <p><b>Recomp</b> projects translate the original game code for another platform. <b>Decomp</b> projects reconstruct source code. <b>Ports</b> adapt a game to another system.</p>
+      <p><b>Open candidate</b> means no project surfaced in our sources. <b>No known recomp</b> highlights games with other work on record. Private projects and alternate names can escape detection. Check before starting.</p>
+      <p><b>Help wanted</b> includes open, unassigned GitHub issues with a “help wanted” or “good first issue” label. Check that a task is still available before contributing.</p>
+      <h3>How the data updates</h3>
+      <p>Each refresh checks public GitHub repositories and looks for new matches by N64 title. This snapshot links ${n} distinct repositories. Possible matches require review. GitHub owners can be organizations, and push dates alone cannot establish playability or ongoing work.</p>
+      <p>Most starred ranks games by the combined stars of their linked repositories. Priority picks include ten games to explore. Saved games stay in this browser.</p>
+      <h3>Sources &amp; credits</h3>
+      <p>Project activity and open issues come from ${ext("https://github.com/","GitHub")}. Explore more projects at ${ext("https://recomp.fyi/games/n64","recomp.board")}, ${ext("https://recompendium.com/en/consola/n64/","Recompendium")} and ${ext("https://recomplauncher.com/","RecompLauncher")}.</p>
+      <p>Controller photo by ${ext("https://commons.wikimedia.org/wiki/File:N64-Controller-Gray.jpg","Evan-Amos")}. Box thumbnails via ${ext("https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64","Libretro")}. Artwork and trademarks belong to their respective owners. Unaffiliated with Nintendo.</p>`,"about");
+  }
+  function save(id) {
+    const g=games[id-1];
+    if(saved.has(id))saved.delete(id); else saved.add(id);
+    write("saved",[...saved]);
+    $("savedCount").textContent=saved.size||"";
+    if(library) render(false);
+    document.querySelectorAll(`[data-save="${id}"]`).forEach(btn=>{
+      const hasFocus=btn===document.activeElement,full=panel.contains(btn);
+      btn.outerHTML=bookmark(g,full);
+      if(hasFocus) (full?panel:$("games")).querySelector(`[data-save="${id}"]`)?.focus({preventScroll:true});
+    });
+    if(!detail) notice((saved.has(id)?"Saved":"Removed from saved games")+(persistent?"":" · This tab only"));
+  }
+  document.addEventListener("click",async e=>{
+    const el=e.target.closest("button, a");
+    if(!el) return;
+    const d=el.dataset;
+    if(d.game) {
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      originHash=true; location.hash=el.hash;
+    } else if(d.save)save(+d.save);
+    else if(d.tab){
+      tab=d.tab; render();
+      document.querySelector(`[data-tab="${tab}"]`).focus({preventScroll:true});
+    } else if("close" in d) closePanel();
+    else if("copy" in d) {
+      const value=location.protocol==="file:"?detail.title:location.href;
+      try {await navigator.clipboard.writeText(value); el.innerHTML=icon("check")+"Copied";}
+      catch {window.prompt("Copy game",value)}
+    } else if("more" in d) {
+      const n=limit;limit+=40;render(false);
+      $("games").querySelectorAll("h2 a")[n]?.focus({preventScroll:true});
+    } else if("empty" in d) {
+      if(library&&!saved.size)section(false); else resetAll();
+    } else if("reset" in d) {
+      filters=blank();$("search").value="";render();
+    } else if(el.id==="saved") section(true);
+    else if(el.id==="home"||el.id==="brand"){e.preventDefault();section(false)}
+    else if(el.id==="filter") filterPanel();
+    else if(el.id==="about"||el.id==="sources") about();
+    else if(el.id==="grid"||el.id==="list"){
+      view=el.id;write("view",view);render(false);
+    }
+  });
+  $("search").oninput=()=>render();
+  $("sort").onchange=()=>render();
+  document.addEventListener("keydown",e=>{
+    if(e.key==="/" && !panel.open && document.activeElement!==$("search") && !(e.metaKey||e.ctrlKey||e.altKey)) {
+      e.preventDefault();$("search").focus();
+    }
+  });
+  window.addEventListener("hashchange", route);
+  render();route();checkForChanges();
+})();

@@ -1,0 +1,277 @@
+# Game ID, type, then one or more public GitHub repositories
+1 decomp djsaunde/1080-decomp
+1 recomp thebradshaw/1080-Snowboarding-decomp
+5 decomp dcmpbass/64oozumou_remix
+6 decomp dcmpbass/64oozumou2_remix
+8 decomp RetroReversing/aero-fighters-assault-decomp
+8 recomp DohmBoy64Bit/Aero64Final
+9 decomp LLONSIT/AeroGauge
+9 recomp alondero/aerogauge-recomp
+11 decomp blackgamma7/Aidyn
+11 recomp spitzdano/AidynReChronicled
+19 recomp RangerXT/Army-Men-Sarges-Heroes-64-Recompiled
+21 decomp dcmpbass/asteroids64_remix RetroReversing/asteroids-hyper-64-decomp
+22 recomp alondero/automobililamborghini-recomp
+25 decomp n64decomp/banjo-kazooie
+25 port HarbourMasters/Lighthouse
+25 recomp BanjoRecomp/BanjoRecomp 8cee/BanjoRecomp-Android
+26 decomp Mr-Wiseguy/banjo-tooie
+26 recomp some-scurvy-dog/banjo-tooie-scurvy-dog-port
+29 decomp dcmpbass/batmanbeyond64_remix
+30 decomp TheGh0stShip/BattleTanx AbuN64/BattleTanx
+30 recomp wootbeer/btrecomp bdragoncore/battle-tanx-recomp
+31 decomp TheGh0stShip/BattleTanx-Global-Assault
+31 recomp wootbeer/btgarecomp TheGh0stShip/BattleTanx-Global-Assault-PC-Port
+32 recomp wootbeer/bzrecomp
+33 decomp bryankruman/BeetleDecomp
+33 recomp bryankruman/BeetleRecomp danielgomesvieira2000/beetle-adventure-racing-recomp
+36 decomp retroplastic/blastcorps Jrsegrist/Blast-Decorps
+36 recomp SlaveOfIDO/blastcorps-recomp
+37 decomp RetroReversing/blues-brothers-2000-decomp
+38 decomp DeltaniumIndustries/BodyHarvestDecomp
+38 port LunarLaurus/adams-ant-farm-recomp
+38 recomp DeltaniumIndustries/BodyHarvestRecomp danielgomesvieira2000/body-harvest-recomp mcsoderh/BodyHarvestRecomp
+39 decomp Bomberhackers/bm64
+39 recomp RevoSucks/BM64Recomp HowieDuhzit/B64ONE
+41 decomp Bomberhackers/bm64tsa
+41 recomp bdragoncore/pommy-recomp
+42 decomp Bomberhackers/bmhero
+42 recomp HowieDuhzit/B64ONE RevoSucks/BMHeroRecomp
+44 decomp RetroReversing/brunswickbowling-n64-decomp
+48 recomp rpf16rj/california-speed-dc
+49 decomp dcmpbass/carmageddon64_remix
+50 decomp k64ret/cv64
+50 recomp spacefarergames/CV64-Recomp RevoSucks/CV64Recomp
+51 recomp fliperama86/cvlod_recomp
+53 decomp chameleonTwistRet/chameleonTwistv1.0-JP
+53 recomp Rainchus/ChameleonTwist1-JP-Recomp
+54 decomp chameleonTwistRet/chameleonTwist2v1.0-JP
+54 recomp Rainchus/ChameleonTwist2-JP-Recomp
+56 recomp ArnavNah/Chopper-Attack
+60 recomp djultra64/ClayFighter64
+61 port MoneyShift64/clayfighter-sculptors-cut-dreamcast
+61 recomp wyaldonovan/cfrecomp
+63 decomp mkst/conker DevOldSchool/conkers-bfd-decomp
+63 recomp Conker64Recomp/conker64-recompiled DahSidiAbdallah/ConkerBFDReloaded DevOldSchool/conkers-bfd-recomp
+64 recomp navjack/cruisn-recomp
+65 recomp KramerJeff/cruisn-usa-recomp navjack/cruisn-recomp
+66 recomp navjack/cruisn-recomp
+67 decomp dcmpbass/customrobo_remix
+68 decomp dcmpbass/customrobov2_remix
+72 decomp Unnunu/darkrift
+72 recomp kilnan/DarkRiftRecomp
+76 decomp murkantor/Destruction-Decomp-64
+78 decomp DavidSM64/Diddy-Kong-Racing
+78 port akratch/goldenballoon
+78 recomp sp00nznet/diddykongracing ThatGuyMcd/DKR-R
+79 recomp n64hub/donald-duck-goin-quackers-recomp
+80 recomp Rainchus/Donkey-Kong-64-Recompiled
+81 decomp Erick194/DOOM64-RE
+81 port svkaiser/Doom64EX
+83 recomp citrongames/Dora64-3
+84 decomp adipocira/doraemon1
+84 recomp citrongames/Dora64
+85 decomp AngheloAlf/drmario64
+85 recomp AngheloAlf/drmario64_recomp
+86 decomp dcmpbass/dualheroes_remix
+88 decomp NBlood/Duke64-RE
+89 decomp Gillou68310/DukeNukemZeroHour
+89 recomp sonicdcer/DNZHRecomp
+90 decomp zeldaret/af BluRosie/doubutsu-no-mori
+90 recomp luispolis124/AnimalForest64-Recomp
+91 decomp groovyguy99/earthwormjim3d-n64-decomp
+91 recomp Mistermat2/ewj3d-recomp
+94 decomp chasmlol/excitebike64
+94 recomp n64hub/excitebike-64-recomp
+95 recomp sp00nznet/extremeg
+96 decomp jrnelluc/xg2-decomp
+96 recomp Darkluiside305/Extreme-G-2-Recompilation
+99 decomp inspectredc/fzerox BttrDrgn/f-zerox
+99 recomp n64hub/f-zero-x-recomp
+112 decomp mooki000/shiren2-decomp
+113 decomp Drahsid/gauntlet-legends
+113 recomp Auxnon/gauntlet-legends-recomp timboat/gauntlet-legends-recomp
+116 decomp MatBourgon/Gex64Decomp
+117 decomp Rainchus/Glover tokenbroker/glover Eddie-Lack/gloveworld
+117 recomp ThatGuyMcd/Glover-R
+119 decomp PandaPandel/Goemons-Great-Adventure-Decomp
+121 decomp n64decomp/007 GoldenEyeVault/goldeneye007_decomp
+121 port jkdansereau/goldeneye-pc-port
+121 recomp cblock85/GoldenEye64Recomp murkantor/Project-Midas
+122 recomp tijayfly/gt64_recomp
+123 recomp SrBananaMan/Hamster64Recomp
+125 decomp harvestwhisperer/hm64-decomp
+125 recomp HarvestMoon64Recomp/HarvestMoon64Recomp Rainchus/HarvestMoon64-Recomp
+128 recomp benXhawk/hexen64recomp
+129 decomp ornata/hey-you-pikachu-decomp
+129 recomp RexTheLost/hey-you-pikachu-recompiled
+130 decomp orymizak/hwtr-decomp
+131 decomp ogdanimal/HybridHeaven-Decomp
+131 recomp ogdanimal/HybridHeaven-Recomp danielgomesvieira2000/hybrid-heaven-recomp hunkstalker/hybrid-heaven-recomp
+136 decomp dreamsailing59-ops/ijatim
+139 decomp Icegod895/ISS2000Decomp
+139 recomp Mabec-games/ISS2000-RECOMP
+148 decomp TheGh0stShip/Jeopardy-N64
+150 decomp Ryan-Myers/Jet-Force-Gemini
+150 recomp TK22-26/JetForceGemini-Recomp VibinToast/JetForceGemini-Recompiled
+159 recomp CalenCyr/SlugfestRecompiled
+160 recomp geno55/kigold-recomp
+162 decomp Kirby64Ret/kirby64 soulsdweeb212/kirby64
+162 port JR3DFUL/HALBERD
+163 recomp navjack/KnifeEdgeRecomp haydenmc/knife-edge-recomp
+167 decomp marijnvdwerf/lego-racers
+170 decomp TheGh0stShip/Madden-64
+175 recomp depressobbq/mtc-recomp
+180 decomp monde-lointain/mariogolf64
+180 recomp n64hub/mario-golf-recomp jebsmartt/MarioGolf64Recomp
+181 decomp n64decomp/mk64
+181 port HarbourMasters/SpaghettiKart Team-Resurgent/Mario-Kart-64-X EstebanPdN/mario-kart-64-3ds
+181 recomp sonicdcer/MarioKart64Recomp
+183 decomp mariopartyrd/marioparty
+183 recomp n64hub/mario-party-recomp jcoker85/MarioParty123Recomp
+184 decomp mariopartyrd/marioparty2
+184 recomp n64hub/mario-party-2-recomp jcoker85/MarioParty123Recomp
+185 decomp mariopartyrd/marioparty3 ChanceTimeGame/marioparty3
+185 recomp n64hub/mario-party-3-recomp jcoker85/MarioParty123Recomp
+186 decomp DellM-79/MarioTennisN64
+186 recomp Ieatzcrayonz/MarioTennisRecomp
+187 decomp MegaMan64Recomp/MegaMan64Decomp
+187 recomp MegaMan64Recomp/MegaMan64Recompiled
+190 decomp RetroReversing/micromachines64turbo-n64-decomp
+194 decomp Drahsid/mischief-makers
+194 recomp ThiagoLira/trouble-makers-pc-recomp
+196 decomp dcmpbass/monacogp_remix
+197 decomp IvanOrtega123/Monopoly-N64-Decomp
+198 decomp dcmpbass/mtm64_remix
+202 recomp cultofblue/MKTrilogyN64Recomp
+205 decomp klorfmorf/mnsg
+205 recomp klorfmorf/Goemon64Recomp
+206 decomp TheGh0stShip/Nagano-Winter-Olympics-98-N64
+211 recomp 8bitninja64/HangtimeRecomp
+217 decomp Rainchus/NbaLive2000-N64-Decomp
+217 recomp scammerdad/nba-live-2000-n64-decomp
+220 decomp farisawan-2000/evangelion dcmpbass/evangelion64_remix thebardockgames/EVA-Decomp
+220 recomp zandermarianom-ship-it/adam-
+222 recomp blitzrecomp/newblitz
+223 decomp dcmpbass/blitz2001_remix
+236 recomp luispolis124/NushiTsuri64-Recomp
+238 decomp dcmpbass/offroad_remix GlitchedDot/off-road-challenge-decomp
+239 recomp lfarroco/ogre-battle-64-recomp
+241 decomp Ryan-Myers/onegaimonsters
+243 decomp pmret/papermario RetroReversing/PaperMarioDecompilation
+243 port HarbourMasters/PaperBoat PalindromicBreadLoaf/papermario
+243 recomp n64hub/paper-mario-recomp
+244 decomp marijnvdwerf/paperboy-n64
+247 decomp RetroReversing/penny-racers-decomp
+248 decomp n64decomp/perfect_dark
+248 port perfect-dark-pc-port/perfect_dark Mr4xd3mn/perfect-dark-android
+248 recomp n64hub/perfect-dark-recomp
+250 decomp n64decomp/pw64
+250 port NoahVl/Birdman64
+250 recomp danielgomesvieira2000/pilotwings-64-recomp
+252 decomp AngheloAlf/puzzleleague64
+252 recomp AngheloAlf/puzzleleague64_recomp
+253 decomp ethteck/pokemonsnap
+253 recomp JackandBeans/Snap64Recomp sp00nznet/pokemonsnap
+254 decomp pret/pokestadium
+254 recomp clearmoon247/Kyujo mstan/PokemonStadiumRecomp
+255 decomp pret/pokestadiumgs
+255 recomp michiiik/pokemonStadiumGSRecomp
+266 decomp Rainchus/Quest64-Decomp
+266 recomp Rainchus/Quest64-Recomp
+269 recomp sp00nznet/Rampage
+270 recomp sp00nznet/Rampage
+272 recomp n64hub/rayman-2-recomp
+277 decomp fluxcompile/re2n64 alemigav/re2-64-decomp delibrete/Resident-Evil-II-Decompilation-N64
+278 decomp jvicu2001/rr64-decomp
+279 recomp linkssy2/RoadRash64Recompiled
+282 recomp MGZeroes/Robotron64Recompiled
+283 decomp RocketRet/Rocket-Robot-On-Wheels
+283 recomp ThatGuyMcd/Rocket-R
+284 decomp RetroReversing/rugrats-in-paris-n64-decomp
+285 decomp TheGh0stShip/Rugrats-Scavenger-Hunt
+286 recomp bryantmh/rush2recompiled
+287 recomp vamidi/scars-n64recomp
+290 decomp RemakerGamee/SFRush2049-decomp cabi24/SFRush2049-n64-decomp
+290 recomp n64hub/rush-2049-recomp
+291 recomp sp00nznet/sfrush
+293 decomp TheGh0stShip/Sesame-Street-Elmos-Letter-Adventure-N64
+294 decomp TheGh0stShip/Sesame-Street-Elmos-Number-Journey-N64
+295 decomp RetroReversing/shadowman-decomp
+296 decomp Rainchus/ShadowGate64
+300 recomp wootbeer/snprecomp
+301 decomp cdlewis/snowboardkids-decomp
+301 recomp HikariLucy/SnowboardKids-Recomp
+302 decomp cdlewis/snowboardkids2-decomp
+302 recomp cdlewis/snowboardkids2-recomp
+303 decomp toastcrunch0916/South-Park-N64-Decompiled
+303 recomp marikkaratist/SouthParkRecomp ADHD-TISM/South-Park-Recomp
+307 decomp mkst/sssv
+307 recomp Cellenseres/SSSV_Recomp ThreeToucansInATrenchcoat/SpaceStationSiliconValley-PCPort
+309 decomp sonicdcer/sf64
+309 port HarbourMasters/Starship Team-Resurgent/Star-Fox-64-X
+309 recomp sonicdcer/Starfox64Recomp
+312 recomp sp00nznet/racer dguillot-gh/star-wars-racer-recomp
+313 recomp MikeSemicolonD/RogueSquadron64Recomp Imadynamo/RogueSquadronRecomp
+314 decomp EltaleLibrarian/SotE
+314 recomp GTTeancum/SotE-Recomp
+315 recomp n0madic/StarCraft64-recomp
+319 decomp CalenCyr/superbowling64-decomp
+320 decomp n64decomp/sm64
+320 port sm64-port/sm64-port HarbourMasters/Ghostship
+320 recomp n64hub/super-mario-64-recomp
+322 recomp dyzz/srw64-recomp
+323 decomp VetriTheRetri/ssb-decomp-re
+323 port beigeceleron/ssb64-dc Team-Resurgent/SSB-X
+323 recomp n64hub/super-smash-bros-recomp
+325 decomp farisawan-2000/superman TheGh0stShip/Superman-64
+330 recomp djultra64/Blocksphere
+331 decomp zeldaret/mm
+331 port HarbourMasters/2ship2harkinian-Snapshot
+331 recomp Zelda64Recomp/Zelda64Recomp
+332 decomp zeldaret/oot
+332 port HarbourMasters/Shipwright
+332 recomp AsadSi/ocarina-of-time-recomp JonB-Dev/oot-recompiled
+333 decomp chris-gilmore/tnt-splat RetroReversing/new-tetris-n64-decomp
+333 port chris-gilmore/tnt-allegro
+333 recomp Tiptup300/TheNewT64risRecomp SeveerJ/tnt64-recomp
+335 decomp RetroReversing/twine-n64-decomp
+335 recomp riseio/TWIPE_00Sheven
+340 recomp THPS64Recomp/THPS1-64Recomp
+341 recomp THPS64Recomp/THPS2-64Recomp
+342 recomp THPS64Recomp/THPS3-64Recomp
+344 recomp germanalexis999/top-gear-overdrive-n64-native-pc-port
+347 recomp woodys-workshop/SpaceRanger
+350 decomp mgrz18/turok2-decomp
+350 recomp n64hub/turok-2-recomp SirBraga/turok2-recomp
+351 recomp n64hub/turok-3-recomp
+352 decomp RetroReversing/turok-decomp
+352 port colbyshores/turok
+352 recomp n64hub/turok-recomp
+353 decomp AbuN64/RageWarsDecomp JohnSams165/Turok-Rage-Wars-Decomp
+353 port JohnSams165/TurokRageWarsCSharp
+356 decomp RetroReversing/v-rally-decomp
+360 decomp LLONSIT/VirtualPool64
+361 decomp AKI-Club/vpw2
+361 recomp TanookiStudios/VPW64DeluxeRecomp
+362 recomp jessetbh/VPW64Recomp
+365 decomp LLONSIT/Wave-Race-64
+365 recomp danielgomesvieira2000/wave-race-64-recomp WACOMalt/WaveRace64-Recomp chronic8000/WaveRace64Recompiled
+366 decomp Rainchus/WayneGretzky3dHockey
+366 recomp geno55/wg3d-recomp
+367 decomp dcmpbass/wg3d98_remix
+371 recomp jessetbh/WCWvsNWOWorldTourRecomp
+372 recomp jessetbh/WCWnWoRevengeRecomp
+373 decomp GithubPrankster/wetrix
+373 recomp ThreeToucansInATrenchcoat/Wetrix-PCPort wetrix-enjoyers/wetrix-n64-recompilation
+374 decomp TheGh0stShip/Wheel-of-Fortune-N64
+375 recomp RetroPulse03/WinBackRecomp
+377 decomp LLONSIT-glitch/wonder lucasgcsilva/wpj2-decomp
+377 recomp Vmarcelo49/wpj2-recomp
+379 recomp alondero/worlddriverchampionship-recomp
+380 recomp wootbeer/warecomp
+382 decomp soulsdweeb212/wwf-no-mercy
+382 recomp jessetbh/WWFNoMercyRecomp
+384 recomp jessetbh/WWFWrestleMania2000Recomp
+387 decomp decompals/yoshis-story
+387 recomp wootbeer/dinotale TK22-26/yoshis-story-recomp
