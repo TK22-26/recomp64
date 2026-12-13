@@ -1,8 +1,6 @@
 """Reject incomplete or stale deployment artifacts."""
-import json
 from datetime import datetime, timezone
-from pathlib import Path
-from refresh import SITE, KINDS, REPO, load_inventory
+from refresh import SITE, KINDS, REPO, load_inventory, history, read_snapshot
 
 
 def require(ok, message):
@@ -11,9 +9,8 @@ def require(ok, message):
 
 
 def validate():
-    content = (SITE / "catalog.js").read_text(encoding="utf8")
-    require(content.startswith("window.CATALOG=") and content.rstrip().endswith(";"), "Invalid wrapper")
-    doc = json.loads(content.rstrip()[15:-1])
+    doc = read_snapshot(SITE / "catalog.js")
+    history(doc)
     age = (datetime.now(timezone.utc) - datetime.fromisoformat(doc["checked"])).total_seconds()
     require(-300 <= age < 3600, "Run the refresh before validating a deployment")
     games = doc["games"]

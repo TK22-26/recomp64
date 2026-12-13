@@ -102,7 +102,7 @@ nav #about:before{content:"";height:20px;width:1px;background:var(--line);margin
 .decomp{--dot:#e6a211}
 .port{--dot:#9757d9}
 .open{--dot:#0ca66a;color:#087b4c}
-.lead{--dot:#e28127}
+.unavailable{--dot:#858b95}
 .marker{position:relative;width:30px;height:34px;pointer-events:none}
 .marker button{pointer-events:auto;height:100%;width:100%;border-radius:6px;color:#697484}
 .marker button:hover,.marker button[aria-pressed=true],.save[aria-pressed=true]{color:var(--blue)}
@@ -311,4 +311,221 @@ ul{margin:0;padding:0;list-style:none}
 }
 @media(max-width:620px){
   [data-tab="help"]{grid-column:span 2}
+}
+
+/* The catalog and the dashboard share one set of filters. */
+#dashboard[hidden],#dashboardBody[hidden],#toggleDashboard[hidden]{display:none}
+#toggleDashboard{pointer-events:auto;color:#475268;padding:3px 0 3px 14px;margin-left:6px;gap:6px;position:relative}
+#toggleDashboard:before{content:"";height:14px;width:1px;position:absolute;left:0;background:#d9dfe7}
+#toggleDashboard:hover{color:var(--blue)}
+#toggleDashboard[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#dashboardBody{
+  --green:#11a779;--gold:#f2ae32;--azure:#2767ed;
+  display:grid;grid-template-columns:1.01fr 1.04fr .98fr;
+  background:#fff;border:1px solid #dfe4eb;border-radius:14px;
+  padding:22px 0;margin:2px 0 21px;font-variant-numeric:tabular-nums;
+}
+.c-open{--tone:var(--green)}
+.c-gap{--tone:var(--gold)}
+.c-recomp{--tone:var(--azure)}
+.panelSwitch{display:none}
+#dashboardBody section{min-width:0;padding:0 clamp(20px,2vw,30px)}
+#dashboardBody section+section{border-left:1px solid var(--line)}
+#dashboardBody h2,.chartHeading{line-height:24px}
+#dashboardBody h2{font-weight:660;font-size:16px;letter-spacing:-.03em}
+.chartHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.chartHeading button,.noPick button,.viewGame{display:inline-flex;align-items:center;gap:5px;font-size:13px;letter-spacing:-.018em;font-weight:585;color:var(--blue)}
+.chartHeading button{white-space:nowrap}
+.chartHeading button:hover,.noPick button:hover,#pickGame:hover .viewGame{text-decoration:underline;text-underline-offset:3px}
+#dashboardBody button:disabled{cursor:default;color:#828c9b;text-decoration:none}
+.chartHeading svg,.viewGame svg,.noPick svg{height:16px;width:16px}
+#dashboardBody button,#pickGame{border-radius:6px}
+.breakdown,#yearBars,#suggestion{height:111px;margin-top:14px}
+.breakdown{display:flex;align-items:center;gap:clamp(14px,1.35vw,22px)}
+.ring{width:clamp(92px,8.2vw,110px);aspect-ratio:1;position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:700 27px/1.05 var(--display);letter-spacing:-.055em}
+.ring span{color:var(--muted);font-size:12px;letter-spacing:-.015em}
+.ring svg{position:absolute;width:100%;height:100%;inset:0;transform:rotate(-90deg);pointer-events:none}
+.segment{stroke:var(--tone);stroke-width:12;pointer-events:visibleStroke;cursor:pointer;transition:stroke-width .14s}
+.segment:hover,.breakdown:has(.c-open:is(button:hover,button:focus-visible)) .segment.c-open,
+.breakdown:has(.c-gap:is(button:hover,button:focus-visible)) .segment.c-gap,
+.breakdown:has(.c-recomp:is(button:hover,button:focus-visible)) .segment.c-recomp{stroke-width:15}
+#legend{flex:1;min-width:0}
+#legend button{width:100%;height:34px;display:flex;gap:8px;padding:0 5px;text-align:left;color:#454f60;font-size:13.5px;font-weight:470;letter-spacing:-.018em}
+#legend button:before,.pickStatus:before{content:"";width:9px;height:9px;background:var(--tone);border-radius:50%;flex:none}
+#legend strong{color:var(--ink);font-size:14px;font-weight:640;margin-left:auto}
+#legend svg{width:14px;height:14px;color:#788395;transform:rotate(-45deg)}
+#legend button:is(:hover,[aria-pressed=true]){background:#f1f5fc;color:var(--blue)}
+#legend button:is(:hover,[aria-pressed=true]) :is(strong,svg){color:var(--blue)}
+#yearsPanel{position:relative}
+#yearBars{position:relative;display:grid;grid-template-columns:repeat(7,1fr)}
+#yearBars:before{position:absolute;content:"";top:20px;bottom:23px;left:0;right:0;
+  background:repeating-linear-gradient(90deg,#e1e6ee 0 3px,transparent 3px 6px) 0 0 / 100% 1px,
+             repeating-linear-gradient(90deg,#e1e6ee 0 3px,transparent 3px 6px) 0 50% / 100% 1px;
+  background-repeat:no-repeat;border-bottom:1px solid #cfd6df;pointer-events:none}
+.yearBar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;min-width:0}
+.yearBar strong{font-size:12px;line-height:19px;font-weight:625}
+.yearBar .tick{font-size:11.5px;font-weight:480;line-height:16px;height:23px;padding-top:7px;letter-spacing:-.02em;color:var(--muted)}
+.stack{display:flex;flex-direction:column;width:min(52%,27px);border-radius:4px 4px 0 0;overflow:hidden}
+.stack>span{display:block;background:var(--tone)}
+.stack>span+span{border-top:1px solid #fff}
+.yearBar:is(:enabled:hover,[aria-pressed=true]){background:#1753d809;color:var(--blue)}
+.yearBar:is(:enabled:hover,[aria-pressed=true]) .tick{color:var(--blue);font-weight:700}
+.yearBar:is(:enabled:hover,[aria-pressed=true]) .stack{filter:saturate(1.15) brightness(.94)}
+#suggestion{display:flex;align-items:center}
+#pickGame{width:100%;display:flex;align-items:center;gap:17px}
+#pickGame .boxart{width:39%;border-radius:6px}
+.pickInfo{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.pickMeta,.pickStatus{color:var(--muted);font-size:12.5px;letter-spacing:-.012em;line-height:18px}
+.pickInfo strong{font-size:18px;line-height:1.2;letter-spacing:-.036em;font-weight:675;margin:3px 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pickStatus{display:flex;align-items:center;gap:6px;color:#454f60}
+.pickStatus:before{width:7px;height:7px}
+.viewGame{margin-top:8px}
+.noPick{font-size:14px;color:var(--muted)}
+.noPick button{display:flex;margin-top:8px}
+@media(max-width:1190px){
+  #dashboardBody{padding:19px 0;grid-template-columns:1.04fr 1.04fr .94fr}
+  #dashboardBody section{padding:0 17px}
+  #dashboardBody h2{font-size:15px}
+  .chartHeading button{font-size:12.5px;gap:3px}
+  #legend button{font-size:12.5px;gap:6px;padding-inline:4px}
+  .breakdown{gap:10px}
+  #legend svg{display:none}
+  #pickGame{gap:12px}
+  .pickInfo strong{font-size:16px}
+  .pickMeta,.pickStatus{font-size:11.5px}
+}
+@media(min-width:761px) and (max-width:1050px){
+  #dashboardBody{grid-template-columns:1fr 1.03fr .86fr;padding:16px 0}
+  #dashboardBody section{padding:0 13px}
+  #dashboardBody h2{font-size:14px}
+  #dashboardBody #yearsTitle{max-width:138px;line-height:17px}
+  .chartHeading, #coverageTitle{height:34px;display:flex;align-items:center}
+  .breakdown,#yearBars,#suggestion{margin-top:7px;height:95px}
+  .ring{width:74px}
+  .ring b{font-size:21px}
+  .ring span{font-size:10px}
+  .breakdown{gap:7px}
+  #legend button{font-size:12px;padding:0;gap:4px;height:32px}
+  #legend strong{font-size:12.5px}
+  #legend button:before{width:7px;height:7px}
+  #pickGame .boxart{width:34%}
+  #pickGame{gap:9px}
+  .pickInfo strong{font-size:15px}
+  .pickMeta,.pickStatus{font-size:11px}
+  .viewGame{margin-top:5px;font-size:12px}
+  .yearBar .tick{font-size:10.5px}
+}
+@media(min-width:761px) and (max-width:910px){
+  #dashboardBody{grid-template-columns:1.04fr 1.05fr .93fr}
+  #dashboardBody section{padding:0 10px}
+  .ring{width:64px}
+  .ring b{font-size:18px}
+  .ring span{font-size:9px}
+  #legend button{font-size:11.5px}
+  .chartHeading button{font-size:12px}
+  .yearBar .tick{font-size:10px}
+  #pickGame .boxart{width:30%}
+  .pickMeta{display:none}
+  .pickInfo strong{font-size:14px}
+}
+@media(max-width:760px){
+  #dashboardBody{display:block;padding:0 16px 12px;margin:0 0 17px;border-radius:11px}
+  .panelSwitch{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  #dashboardBody .panelSwitch button{flex:1;min-height:39px;letter-spacing:-.015em;color:var(--muted);border-radius:0;position:relative;font-size:13px;white-space:nowrap}
+  #dashboardBody .panelSwitch button[aria-pressed=true]{color:var(--blue);font-weight:640}
+  .panelSwitch button[aria-pressed=true]:after{content:"";height:2px;position:absolute;bottom:-1px;left:0;right:0;background:var(--blue)}
+  #dashboardBody section{display:none;padding:0;max-width:420px;margin:auto}
+  #dashboardBody section+section{border-left:none}
+  #dashboardBody[data-active=coverage] #coveragePanel,
+  #dashboardBody[data-active=years] #yearsPanel,
+  #dashboardBody[data-active=pick] #pickPanel{display:block}
+  #coverageTitle{position:absolute;clip-path:inset(50%)}
+  .breakdown,#yearBars,#suggestion{margin:0}
+  .breakdown{height:121px;gap:18px}
+  #yearBars,#suggestion{height:97px}
+  #pickGame .boxart{max-width:118px}
+  .ring{width:96px}
+  #legend button{font-size:13px;height:38px;gap:7px}
+  #legend svg{display:block}
+  .viewGame{margin-top:4px}
+  .pickInfo strong{margin:2px 0;font-size:15px}
+  #toggleDashboard{font-size:11.5px;padding-left:10px;margin-left:4px;gap:4px}
+  #toggleDashboard svg{width:13px}
+}
+@media(max-width:410px){
+  #dashboardBody{padding:0 12px 10px}
+  .ring{width:82px}
+  .ring b{font-size:22px}
+  .breakdown,.panelSwitch{gap:10px}
+  #legend button{font-size:12.5px;gap:6px}
+  #dashboardBody h2{font-size:14px}
+  .yearBar .tick{font-size:10.5px}
+}
+@media(max-width:365px){
+  #legend button{font-size:12px}
+  #legend svg,#toggleDashboard svg:first-child{display:none}
+  .ring{width:72px}
+  #dashboardBody h2{font-size:13px}
+  #dashboardBody .panelSwitch button{font-size:12px}
+  #pickGame .boxart{width:33%}
+  .pickStatus,.pickMeta{font-size:11px}
+}
+
+#dashboardBody:has(#recent:not([hidden])){padding-bottom:0}
+#recent:not([hidden]){
+  display:flex;align-items:center;gap:22px;grid-column:1/-1;
+  border-top:1px solid var(--line);padding:11px clamp(20px,2vw,30px);margin-top:19px;
+}
+#dashboardBody #recentTitle{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+#recentTitle svg{color:var(--blue);width:17px}
+#recentItem{flex:1;min-width:0}
+#recentGame,.listing{display:flex;align-items:center;gap:12px}
+#recentGame{border-radius:4px}
+#recentGame .boxart{width:44px;border-radius:4px}
+#recentGame svg{color:var(--blue);width:16px}
+.listing{min-width:0;letter-spacing:-.015em}
+.listing strong,.listingOwner{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.listing strong{font-size:14px;font-weight:620;letter-spacing:-.025em}
+.listingOwner,#recentGame time,#recentNav{color:var(--muted);font-size:12.5px}
+.listingType{flex:none}
+.listingOwner{margin-left:-7px}
+#recentGame time{flex:none;margin-left:auto}
+#recentGame:hover strong{text-decoration:underline;text-underline-offset:3px}
+#recentNav:not([hidden]){display:flex;align-items:center;gap:3px}
+#recentNav button{height:32px;width:32px;color:var(--blue)}
+#recentNav button:enabled:hover{background:#eaf1ff}
+#newer svg{transform:rotate(90deg)}
+#older svg{transform:rotate(-90deg)}
+@media(min-width:761px) and (max-height:900px){
+  .hero:has(#toggleDashboard[aria-expanded=true]:not([hidden])){height:202px}
+  .hero:has(#toggleDashboard[aria-expanded=true]:not([hidden])) .controller{width:205px}
+  .hero:has(#toggleDashboard[aria-expanded=true]:not([hidden])) h1{font-size:clamp(44px,4.9vw,60px);margin-bottom:9px}
+  .hero:has(#toggleDashboard[aria-expanded=true]:not([hidden])) .updated{margin-top:13px}
+  #dashboardBody{padding-top:16px;margin-bottom:10px}
+  #recent:not([hidden]){margin-top:14px;padding-block:9px}
+  #dashboard:has(#dashboardBody:not([hidden]))+.catalog .toolbar{margin-block:18px}
+}
+@media(max-width:1050px){
+  #recent:not([hidden]){padding-inline:13px;gap:14px}
+  #recentGame,.listing{gap:9px}
+  .listingOwner{margin-left:-5px}
+}
+@media(max-width:760px){
+  #recent:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin-top:10px;padding:5px 0 11px}
+  #dashboardBody #recentTitle{font-size:13px;gap:6px;min-height:30px}
+  #recentTitle svg{width:15px}
+  #recentNav:not([hidden]){grid-row:1;grid-column:2;font-size:11px}
+  #recentItem{grid-row:2;grid-column:1/-1}
+  #recentGame .boxart{width:50px}
+  #recentGame time,.listingOwner,.listingType{font-size:11px}
+  #recentGame svg{display:none}
+  .listing{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 5px}
+  .listing strong{grid-column:1/-1;font-size:13px}
+  .listingOwner{margin:0}
+}
+@media(max-width:365px){
+  #recentGame .boxart{width:40px}
+  #recentGame{gap:7px}
+  #recentGame time{font-size:10px}
 }

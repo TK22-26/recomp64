@@ -30,7 +30,10 @@
         <div>
           <h1>Nintendo 64 Catalog</h1>
           <p id="summary">Track recompilations, decompilations, and ports across all 388 retail games.</p>
-          <div class="updated"><i data-icon="refresh"></i><span id="updated">Checking data…</span><span id="cadence"></span></div>
+          <div class="updated">
+            <i data-icon="refresh"></i><span id="updated">Checking data…</span><span id="cadence"></span>
+            <button id="toggleDashboard" hidden aria-expanded="true" aria-controls="dashboardBody"><i data-icon="chart"></i>Dashboard<i data-icon="down"></i></button>
+          </div>
         </div>
         <div class="visual" aria-hidden="true">
           <div class="dots"></div>
@@ -47,6 +50,48 @@
         </div>
       </div>
     </div>
+    <section class="wrap" id="dashboard" aria-label="Catalog dashboard" hidden>
+      <div id="dashboardBody" data-active="coverage">
+        <div class="panelSwitch" role="group" aria-label="Dashboard view">
+          <button data-panel="coverage" aria-controls="coveragePanel" aria-pressed="true">Status</button>
+          <button data-panel="years" aria-controls="yearsPanel" aria-pressed="false">By year</button>
+          <button data-panel="pick" aria-controls="pickPanel" aria-pressed="false">Find a game</button>
+        </div>
+        <section id="coveragePanel" aria-labelledby="coverageTitle">
+          <h2 id="coverageTitle">Project coverage</h2>
+          <div class="breakdown">
+            <div class="ring" aria-hidden="true">
+              <svg id="segments" viewBox="0 0 110 110" fill="none"></svg>
+              <b id="coverageTotal"></b><span>games</span>
+            </div>
+            <div id="legend"></div>
+          </div>
+        </section>
+        <section id="yearsPanel" aria-labelledby="yearsTitle">
+          <div class="chartHeading">
+            <h2 id="yearsTitle">No recomp by release year</h2>
+            <button id="allCandidates" aria-controls="games"><span></span><i data-icon="arrow"></i></button>
+          </div>
+          <div id="yearBars" role="group" aria-label="Games without a listed recompilation by release year"></div>
+        </section>
+        <section id="pickPanel" aria-labelledby="pickTitle">
+          <div class="chartHeading">
+            <h2 id="pickTitle">Find a game</h2>
+            <button id="shuffle" aria-controls="suggestion"><i data-icon="shuffle"></i>Shuffle</button>
+          </div>
+          <div id="suggestion" aria-live="polite" aria-atomic="true"></div>
+        </section>
+        <div id="recent" role="region" aria-labelledby="recentTitle" hidden>
+          <h2 id="recentTitle"><i data-icon="history"></i>Recently added</h2>
+          <div id="recentItem" aria-live="polite" aria-atomic="true"></div>
+          <div id="recentNav" hidden>
+            <button id="newer" aria-label="Newer listing" aria-controls="recentItem"><i data-icon="down"></i></button>
+            <span id="position"></span>
+            <button id="older" aria-label="Older listing" aria-controls="recentItem"><i data-icon="down"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="wrap catalog" aria-label="Games">
       <div id="tabs" class="tabs" role="group" aria-label="Project coverage"></div>
       <div class="toolbar">

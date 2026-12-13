@@ -7,9 +7,13 @@ For offline browsing, download the repository and open [site/index.html](site/in
 ## Reading the catalog
 
 - **Open candidates** have no listed project in the index or current search results. Verify alternate names, private work and community announcements before starting.
-- **No known recomp** is the subset with other linked projects but no recorded recompilation.
+- **Other work only** covers games with a decompilation or port and no listed recompilation. **No recomp listed** combines this group and open candidates.
 - **Help wanted** links open, unlocked, unassigned GitHub issues tagged “help wanted” or “good first issue” on non-archived repositories. Check availability with the maintainers. Broader unassigned-issue searches are available per repository.
 - **With projects** counts games with public repositories. More than one project can share an owner. One repository can serve multiple games. Stars are summed by game. Recent activity uses the GitHub push time. Neither is a playability rating.
+
+Select a status or release year on the dashboard to replace the current filters. The year chart counts games without a listed recompilation. **Shuffle** suggests a game from the filtered results and skips games whose only projects are unavailable, archived or matched automatically. Collapse the dashboard to return to the original layout.
+
+**Recently added** shows up to ten public projects first listed since launch, newest first. Each entry opens the game and its repositories. **Matched by title** in a project's details identifies automatic matches. The game card shows the detected project type.
 
 The list view shows owners and last push dates. Open a title to see each team and repository by type. Saved games and view preferences are stored locally in that browser. The local preview copies titles. Hosted pages copy shareable game links.
 
@@ -20,6 +24,8 @@ The list view shows owners and last push dates. Open a title to see each team an
 The backend uses GitHub CLI and Python 3.11+ to make read-only public GitHub API requests. It refreshes public repository identities, stars, dates, archive status and issue links, then looks for additional whole-title N64 project matches. New automatic matches are marked for review. A missing registered repository stays in the history and does not turn the game into an opening. Search is bounded to four pages per query sorted by update time. Nicknames, uncommon names, forks and repositories without a clear platform signal can be missed. To link an independently checked project permanently, add its game ID, type and GitHub owner/repository to [data/projects.txt](data/projects.txt).
 
 Game IDs are stable across refreshes. [data/games.json](data/games.json) stores the editable inventory. [data/covers.json](data/covers.json) maps the same IDs to the source artwork. [tools/refresh.py](tools/refresh.py) replaces the browser snapshot only after gathering the data. A failed build or validation prevents publication. Only the site folder is included in the Pages artifact. Browsers on the hosted site check for a fresh deployment every 15 minutes once their snapshot is 11 hours old. The local file stays offline.
+
+Each hosted refresh reads the previously published snapshot and carries forward the first listing date for each game ID and GitHub repository ID. This preserves dates through transfers, renames and temporary absences. The initial history comes from the [launch](https://github.com/TK22-26/recomp64/actions/runs/48933378656) and the [next published snapshot](https://github.com/TK22-26/recomp64/actions/runs/49066818006). An unavailable or malformed history blocks deployment. Local refreshes default to the included snapshot. Use `--previous PATH` with a downloaded copy of the published `catalog.js` to bring in the latest history.
 
 Run the checks and refresh from this folder with a signed-in GitHub CLI.
 
@@ -36,6 +42,7 @@ Browser tests use Node, Playwright 1.61.1 and Chromium.
 npm install --no-save --package-lock=false playwright@1.61.1
 npx playwright install chromium
 node tests/browser.cjs
+node tests/dashboard.cjs
 node tests/hosted.cjs
 ```
 

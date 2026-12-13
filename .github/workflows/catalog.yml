@@ -27,10 +27,15 @@ jobs:
           python-version: '3.12'
       - name: Check inventory and update logic
         run: python -m unittest discover -s tests -b -v
+      - name: Carry forward listing dates from the published catalog
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            "https://tk22-26.github.io/recomp64/catalog.js?run=${{ github.run_id }}-${{ github.run_attempt }}" \
+            --output "$RUNNER_TEMP/previous.js"
       - name: Read public project and issue data
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/refresh.py
+        run: python tools/refresh.py --previous "$RUNNER_TEMP/previous.js"
       - name: Validate the new snapshot
         run: |
           node --check site/app.js

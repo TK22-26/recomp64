@@ -1,5 +1,7 @@
 # Design notes
 
+The home dashboard uses the [IBM data visualization guidance](https://www.ibm.com/design/language/data-visualization/design/basics/) and [Michelin dashboard principles](https://designsystem-indus.michelin.com/data-visualization/design-guidelines/principles-of-a-dashboard). The ring divides the 388 titles into three groups with counts in plain text. Direct labels over the bars make it possible to compare years without hovering. Green and amber identify the same two kinds of opportunity in both charts. The chart controls lead to the corresponding games. On phones, the charts and suggestion share one space so the new listings and search stay within reach.
+
 The primary view is a cover index. A single photographic illustration, the four-color mark and the typography give the collection its Nintendo 64 identity. Similar visual elements stay out of the results area so the cover art is easy to compare. This follows the emphasis on recognizable, site-specific visuals in [Webflow’s 2026 survey](https://webflow.com/blog/web-design-trends-2026).
 
 The alternative list is designed for comparing owners, project types and activity. The search and filter controls sit directly above the results. [Carbon’s table guidance](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines) informed the toolbar and row feedback. Project types include text labels so color is supplementary.

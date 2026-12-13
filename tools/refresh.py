@@ -1,4 +1,5 @@
 """Refresh public GitHub metadata and discover possible N64 projects. Python 3.11+ and gh."""
+import argparse
 import json
 import re
 import subprocess
@@ -12,6 +13,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE = ROOT / "site"
+LAUNCHED = "2026-12-12T04:57:39Z"
 KINDS = ("recomp", "decomp", "port")
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}")
 QUERIES = ("N64 recomp", "N64 decomp", "N64Recomp", "N64 decompilation", "N64 recompilation",
@@ -120,7 +122,7 @@ def metadata(repo):
     pushed = repo["pushed_at"]
     if pushed:
         datetime.fromisoformat(pushed)
-    return {"repo": name, "pushed": pushed, "stars": int(repo["stargazers_count"]),
+    return {"repo": name, "repoId": int(repo["id"]), "pushed": pushed, "stars": int(repo["stargazers_count"]),
             "archived": bool(repo["archived"]), "issues": bool(repo["has_issues"])}
 
 
@@ -196,14 +198,70 @@ def help_wanted(games, search=api, pause=2.2):
     print(f"{len(found)} unassigned help wanted or good first issues")
 
 
+def read_snapshot(path):
+    text = path.read_text(encoding="utf8").strip()
+    if not text.startswith("window.CATALOG=") or not text.endswith(";"):
+        raise ValueError("Invalid catalog wrapper")
+    doc = json.loads(text[15:-1])
+    if len(doc["games"]) != 388:
+        raise ValueError("Partial catalog")
+    return doc
+
+
+def history(doc):
+    """Only carry forward validated dates, including entries that have since disappeared."""
+    seen = doc["firstSeen"]
+    if doc["launched"] != LAUNCHED or not isinstance(seen, dict):
+        raise ValueError("Invalid listing history")
+    for key, stamp in seen.items():
+        if (not re.fullmatch(r"[1-9]\d{0,2}:[1-9]\d*", key) or int(key.split(":")[0]) > 388 or
+                not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", stamp) or
+                not LAUNCHED <= stamp <= doc["checked"]):
+            raise ValueError("Invalid first listing date")
+        datetime.fromisoformat(stamp)
+    for g in doc["games"]:
+        for p in g["projects"]:
+            if not p.get("unavailable") and f"{g['id']}:{p['repoId']}" not in seen:
+                raise ValueError("Missing project history")
+    return seen.copy()
+
+
+def track_listings(data, seen):
+    # The same repository may cover multiple games or move between owners.
+    for g in data["games"]:
+        for p in g["projects"]:
+            if not p.get("unavailable"):
+                seen.setdefault(f"{g['id']}:{p['repoId']}", data["checked"])
+    data.update(launched=LAUNCHED, firstSeen=seen)
+
+
+def prior_history(previous, seed_path):
+    if "firstSeen" in previous or "launched" in previous:
+        return history(previous)
+    # The legacy site did not have repository IDs. Migrate only its verified listings.
+    seed = read_snapshot(seed_path)
+    def listings(doc):
+        return {(g["id"], p["repo"].casefold()) for g in doc["games"] for p in g["projects"]}
+    if (any("repoId" in p for g in previous["games"] for p in g["projects"]) or
+            listings(previous) != listings(seed)):
+        raise ValueError("Check legacy listings before importing their first dates")
+    return history(seed)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--previous", type=Path, help="Previous published catalog.js for listing history")
+    args = parser.parse_args()
+    path = SITE / "catalog.js"
+    previous = read_snapshot(args.previous or path)
+    seen = prior_history(previous, path)
     games, known = load_inventory(), registry()
     results = discover()
     data = build(games, known, results, lambda name: api("repos/" + name, optional=True))
     help_wanted(games)
     data["checked"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    track_listings(data, seen)
     blob = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    path = SITE / "catalog.js"
     temporary = path.with_suffix(".tmp")
     temporary.write_text("window.CATALOG=" + blob + ";\n", encoding="utf8")
     temporary.replace(path)

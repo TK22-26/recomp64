@@ -5,7 +5,7 @@ from tools import refresh
 
 
 def repo(name, **extra):
-    data = dict(name=name, full_name="team/"+name, description="For N64", topics=[],
+    data = dict(id=123, name=name, full_name="team/"+name, description="For N64", topics=[],
                 private=False, fork=False, archived=False, stargazers_count=0,
                 has_issues=True, pushed_at="2026-12-12T00:00:00Z")
     return dict(data, **extra)
@@ -41,6 +41,44 @@ class RefreshTests(unittest.TestCase):
         for r in [repo("evil",private=True),repo("../bad"),repo('hello"'),repo(".")]:
             with self.assertRaises(ValueError):
                 refresh.metadata(r)
+
+    def test_first_seen_uses_game_and_stable_repo_id(self):
+        early = "2026-12-13T00:00:00Z"
+        later = "2026-12-13T12:00:00Z"
+        seen = {"1:123": refresh.LAUNCHED, "2:123": early, "5:432": early}
+        project = refresh.metadata(repo("moved-and-renamed"))
+        data = {"checked": later, "games": [
+            {"id": 1, "projects": [project,dict(project,repoId=124,lead=True)]},
+            {"id": 2, "projects": [project]},
+            {"id": 3, "projects": [project]},
+            {"id": 4, "projects": [dict(repo="gone/private",unavailable=True)]},
+        ]}
+        refresh.track_listings(data, seen)
+        self.assertEqual(refresh.history(data), {
+            "1:123": refresh.LAUNCHED, "1:124": later, "2:123": early, "3:123": later, "5:432": early
+        })
+        data["games"].append({"id":5,"projects":[dict(project,repoId=432)]})
+        refresh.track_listings(data, refresh.history(data))
+        self.assertEqual(data["firstSeen"]["5:432"], early)
+
+    def test_first_deployment_uses_only_matching_legacy_listings(self):
+        seed = dict(launched=refresh.LAUNCHED, checked="2026-12-14T00:00:00Z",
+                    firstSeen={"1:123":refresh.LAUNCHED},
+                    games=[dict(id=1,projects=[dict(repoId=123, repo="Team/project")])])
+        legacy = dict(games=[dict(id=1,projects=[dict(repo="team/project")])])
+        with patch.object(refresh, "read_snapshot", return_value=seed):
+            self.assertEqual(refresh.prior_history(legacy, None), seed["firstSeen"])
+            legacy["games"][0]["projects"][0]["repo"]="another/project"
+            with self.assertRaises(ValueError):
+                refresh.prior_history(legacy, None)
+
+    def test_invalid_listing_history_fails_closed(self):
+        doc = dict(launched=refresh.LAUNCHED, checked="2026-12-14T00:00:00Z",
+                   games=[dict(id=1, projects=[dict(repoId=123)])])
+        for mapping in ({}, {"1:123":"2026-12-15T00:00:00Z"}, {"1:123":"bad"},
+                        {"1:123":refresh.LAUNCHED,"bad":refresh.LAUNCHED}):
+            with self.assertRaises(ValueError):
+                refresh.history(dict(doc,firstSeen=mapping))
 
     def test_drop_blocks_generation(self):
         with self.assertRaises(ValueError):

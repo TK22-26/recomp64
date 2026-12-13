@@ -10,6 +10,18 @@ The [first release](https://github.com/TK22-26/recomp64/commit/e9e2afe4df78a5396
 | [Matching and search](#title-matching) | Missed or ambiguous project links | Released and tested |
 | [Coverage and update limits](#coverage) | Possible false openings and stale data | Ongoing limitation |
 | [Project classification](#project-classification) | Mismatched project types | Released and checked on all 388 game pages |
+| [Automatic project types](#automatic-project-types) | Misleading badge on game cards | Local fix, pending live verification |
+| [Dashboard counts and listing dates](#dashboard-counts-and-listing-dates) | Incomplete candidate count and misleading dates | Local checks passed, pending live verification |
+
+## Automatic project types
+
+On the [December 13 site](https://github.com/TK22-26/recomp64/actions/runs/49066818006), searching for A Bug's Life returned “Needs review”. This was a medium-impact display defect. The listing already carried the decomp type, but the badge logic replaced every automatically matched project's type with a prompt. Visitors had no review action. The [game cards](../../../site/app.js) now show the type and the detail view identifies automatic discovery. The [RetroReversing project](https://github.com/RetroReversing/a-bugs-life-n64-decomp) is also in the [registry](../../../data/projects.txt) so it persists across searches. The [dashboard checks](../../../tests/dashboard.cjs) cover a registered decomp and a synthetic automatic match. Automatic matches can still be incorrect.
+
+## Dashboard counts and listing dates
+
+On the same deployment the “No known recomp” tab showed just the 48 games with other work. A visitor looking for all games without a recompilation could miss 208 with no listing. This was a medium-impact navigation issue. The new label describes the subset. The dashboard and filter combine both groups, giving 256 of 388 in that snapshot. Browser checks compare each group, chart year and resulting list against the underlying records.
+
+The initial snapshots had no first listing dates. Comparing repository names alone would label MoAttic/RageWarsDecomp as new when AbuN64/RageWarsDecomp changed owners. Both GitHub endpoints identified repository 1384524711. The [refresh](../../../tools/refresh.py) retains listing dates by game and repository ID. The launch comparison found 344 existing game and project pairs and one addition, A Bug's Life. [Tests](../../../tests/test_refresh.py) cover transfers, reappearance, incomplete history and shared repositories. The date is accurate to a catalog refresh. Work can exist before it is discovered.
 
 ## Controller cable
 

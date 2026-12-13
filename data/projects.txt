@@ -3,6 +3,7 @@
 1 recomp thebradshaw/1080-Snowboarding-decomp
 5 decomp dcmpbass/64oozumou_remix
 6 decomp dcmpbass/64oozumou2_remix
+7 decomp RetroReversing/a-bugs-life-n64-decomp
 8 decomp RetroReversing/aero-fighters-assault-decomp
 8 recomp DohmBoy64Bit/Aero64Final
 9 decomp LLONSIT/AeroGauge
@@ -248,7 +249,7 @@
 352 decomp RetroReversing/turok-decomp
 352 port colbyshores/turok
 352 recomp n64hub/turok-recomp
-353 decomp AbuN64/RageWarsDecomp JohnSams165/Turok-Rage-Wars-Decomp
+353 decomp MoAttic/RageWarsDecomp JohnSams165/Turok-Rage-Wars-Decomp
 353 port JohnSams165/TurokRageWarsCSharp
 356 decomp RetroReversing/v-rally-decomp
 360 decomp LLONSIT/VirtualPool64

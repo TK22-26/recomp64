@@ -10,7 +10,10 @@ const path = require("node:path");
     const local = path.resolve("site");
     const raw = fs.readFileSync("site/catalog.js","utf8").trim();
     const snapshot = JSON.parse(raw.slice(15,-1));
-    const previous = new Date(Date.now()-40*3600000).toISOString();
+    const previous = {...snapshot,checked:new Date(Date.now()-40*3600000).toISOString(),firstSeen:{}};
+    const expected=snapshot.games.flatMap(g=>g.projects.filter(p=>!p.unavailable)
+      .map(p=>({id:g.id,when:snapshot.firstSeen[g.id+":"+p.repoId]})))
+      .filter(row=>row.when>snapshot.launched).sort((a,b)=>b.when.localeCompare(a.when)||a.id-b.id)[0];
     const errors=[];
     let requests=0;
     page.on("pageerror", e=>errors.push(e.message));
@@ -21,7 +24,7 @@ const path = require("node:path");
       assert(file.startsWith(local+path.sep));
       if(file.endsWith("catalog.js")) {
         requests++;
-        if(requests===1) return route.fulfill({contentType:"text/javascript",body:raw.replace(snapshot.checked,previous)});
+        if(requests===1) return route.fulfill({contentType:"text/javascript",body:"window.CATALOG="+JSON.stringify(previous)+";"});
         await new Promise(r=>setTimeout(r,350));
       }
       await route.fulfill({path:file});
@@ -31,6 +34,8 @@ const path = require("node:path");
     await page.waitForFunction(()=>document.querySelector("#cadence").textContent==="12-hour updates",null,{timeout:3500});
     assert.equal(await page.inputValue("#search"),"yoshi");
     assert.equal(requests,2);
+    assert.equal(await page.evaluate(()=>window.CATALOG.checked),snapshot.checked);
+    if(expected) assert.equal(await page.getAttribute("#recentGame","data-new-id"),String(expected.id));
     await page.click('[data-game="387"]');
     await page.waitForSelector("#panelTitle");
     assert.equal(page.url(),site+"#game/yoshis-story");
