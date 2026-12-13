@@ -13,10 +13,12 @@ The [first release](https://github.com/TK22-26/recomp64/commit/e9e2afe4df78a5396
 | [Automatic project types](#automatic-project-types) | Misleading badge on game cards | Released and checked on Pages |
 | [Dashboard counts and listing dates](#dashboard-counts-and-listing-dates) | Incomplete candidate count and misleading dates | Released and checked on Pages |
 | [Published asset check](#published-asset-check) | Single HTTP 503 during verification | Passed on repeat, cause unknown |
-| [Finder eligibility](#finder-eligibility) | Games with work shown as suggestions | Passed locally, pending live verification |
-| [Search focus after closing details](#search-focus-after-closing-details) | Keyboard navigation interrupted | Passed locally, pending live verification |
+| [Finder eligibility](#finder-eligibility) | Games with work shown as suggestions | Released and verified on Pages |
+| [Search focus after closing details](#search-focus-after-closing-details) | Keyboard navigation interrupted | Released and verified on Pages |
 
 The [dashboard release](https://github.com/TK22-26/recomp64/commit/4900678a0ea7beb04a536ff36574a09cc0264f52) reached [Pages](https://github.com/TK22-26/recomp64/actions/runs/49137332767) on December 13, 2026. The published snapshot retained the 344 launch listings and the first addition. Live checks covered the type, owner and repository on [A Bug's Life](https://tk22-26.github.io/recomp64/#game/a-bugs-life), the chart filters, recently added navigation, 388 game dialogs and images, 345 repository links in the page markup, 13 dashboard widths and 15 catalog widths. Additional listing navigation used isolated browser data because only one addition had been published.
+
+The [finder release](https://github.com/TK22-26/recomp64/commit/c9bccb130928d7efcd77d0b59d36a4118e4450fe) was [published on December 13, 2026](https://github.com/TK22-26/recomp64/actions/runs/49139226680). On [Pages](https://tk22-26.github.io/recomp64/#find), the full finder list and one complete Shuffle cycle each matched the 208 games with no listed project. The regional charts showed 163 of 296 North American titles with reported work, 17 of 85 Japan-only and zero of seven PAL titles without a North American release. These counts measure listings at that refresh. Project completion remains unknown. All 15 immediate shortcut checks retained search focus. Browser checks covered all 388 details, images, and 345 links in the markup. The removal of a newly listed game during an open finder session was verified using a [simulated refresh](../../../tests/hosted.cjs).
 
 ## Finder eligibility
 
