@@ -10,8 +10,15 @@ The [first release](https://github.com/TK22-26/recomp64/commit/e9e2afe4df78a5396
 | [Matching and search](#title-matching) | Missed or ambiguous project links | Released and tested |
 | [Coverage and update limits](#coverage) | Possible false openings and stale data | Ongoing limitation |
 | [Project classification](#project-classification) | Mismatched project types | Released and checked on all 388 game pages |
-| [Automatic project types](#automatic-project-types) | Misleading badge on game cards | Local fix, pending live verification |
-| [Dashboard counts and listing dates](#dashboard-counts-and-listing-dates) | Incomplete candidate count and misleading dates | Local checks passed, pending live verification |
+| [Automatic project types](#automatic-project-types) | Misleading badge on game cards | Released and checked on Pages |
+| [Dashboard counts and listing dates](#dashboard-counts-and-listing-dates) | Incomplete candidate count and misleading dates | Released and checked on Pages |
+| [Published asset check](#published-asset-check) | Single HTTP 503 during verification | Passed on repeat, cause unknown |
+
+The [dashboard release](https://github.com/TK22-26/recomp64/commit/4900678a0ea7beb04a536ff36574a09cc0264f52) reached [Pages](https://github.com/TK22-26/recomp64/actions/runs/49137332767) on December 13, 2026. The published snapshot retained the 344 launch listings and the first addition. Live checks covered the type, owner and repository on [A Bug's Life](https://tk22-26.github.io/recomp64/#game/a-bugs-life), the chart filters, recently added navigation, 388 game dialogs and images, 345 repository links in the page markup, 13 dashboard widths and 15 catalog widths. Additional listing navigation used isolated browser data because only one addition had been published.
+
+## Published asset check
+
+The first Chromium run of the dashboard checks immediately after deployment recorded one HTTP 503 in the console. The assertions for the charts and listings succeeded. The console entry did not identify a URL. The repeat run with HTTP status and URL logging passed alongside the full catalog checks. The published HTML, CSS and application script matched the release. No repeatable asset failure was identified. A temporary hosting or network response is possible. The impact observed was limited to a single failed check. Keep the request URL if the error returns.
 
 ## Automatic project types
 
