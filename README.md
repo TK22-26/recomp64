@@ -11,7 +11,9 @@ For offline browsing, download the repository and open [site/index.html](site/in
 - **Help wanted** links open, unlocked, unassigned GitHub issues tagged “help wanted” or “good first issue” on non-archived repositories. Check availability with the maintainers. Broader unassigned-issue searches are available per repository.
 - **With projects** counts games with public repositories. More than one project can share an owner. One repository can serve multiple games. Stars are summed by game. Recent activity uses the GitHub push time. Neither is a playability rating.
 
-Select a status or release year on the dashboard to replace the current filters. The year chart counts games without a listed recompilation. **Shuffle** suggests a game from the filtered results and skips games whose only projects are unavailable, archived or matched automatically. Collapse the dashboard to return to the original layout.
+[Find a game](https://tk22-26.github.io/recomp64/#find) shows every game with zero listed projects. Any known work, including a port, decompilation, archived project, unavailable repository or automatic match, excludes a title. Use the regional bars, release year, priority picks and title search to narrow the list. The URL retains those filters and the selected sort order. **Shuffle** opens a random game from those results.
+
+The dashboard uses the same zero-project rule for the year chart and suggested game. Select a status, region or year to replace the current catalog filters. The regional bars show the share of all games in each release group with and without reported work. Work reported includes projects at any stage. Completion is not tracked. Collapse the dashboard to return to the original layout.
 
 **Recently added** shows up to ten public projects first listed since launch, newest first. Each entry opens the game and its repositories. **Matched by title** in a project's details identifies automatic matches. The game card shows the detected project type.
 
@@ -43,6 +45,7 @@ npm install --no-save --package-lock=false playwright@1.61.1
 npx playwright install chromium
 node tests/browser.cjs
 node tests/dashboard.cjs
+node tests/finder.cjs
 node tests/hosted.cjs
 ```
 

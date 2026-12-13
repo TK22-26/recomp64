@@ -28,6 +28,19 @@ const root=process.env.CATALOG_URL||pathToFileURL(path.resolve("site/index.html"
     await close();
     await p.keyboard.press("/");
     assert.equal(await p.evaluate(()=>document.activeElement.id),"search");
+    // The native dialog dispatches close asynchronously. Search must keep focus
+    // if the user presses / between the history change and that close event.
+    const afterClose=await p.evaluate(async()=>{
+      const link=document.querySelector("article h2 a");
+      const opened=new Promise(resolve=>window.addEventListener("hashchange",resolve,{once:true}));
+      link.focus();link.click();await opened;
+      const closed=new Promise(resolve=>document.querySelector("dialog").addEventListener("close",resolve,{once:true}));
+      window.addEventListener("hashchange",()=>document.dispatchEvent(new KeyboardEvent("keydown",{key:"/",bubbles:true})),{once:true});
+      document.querySelector("dialog .close").click();
+      await closed;
+      return document.activeElement.id;
+    });
+    assert.equal(afterClose,"search");
     await p.fill("#search","TK22-26");
     assert.equal(await gameCount(),2);
     await click('[data-game="150"]');

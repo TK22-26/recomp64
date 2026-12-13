@@ -41,6 +41,32 @@ const path = require("node:path");
     assert.equal(page.url(),site+"#game/yoshis-story");
     assert.equal(await page.textContent("[data-copy]"),"Copy link");
     assert.deepEqual(errors,[]);
-    console.log("Passed simulated Pages subpath, stale tab refresh, search retention and game URL.");
+    // A newly listed project must leave a filtered finder after a live refresh.
+    const fixture=structuredClone(previous);
+    fixture.games.find(g=>g.id===7).projects=[];
+    const finder=await browser.newPage();
+    let publish;
+    const ready=new Promise(resolve=>{publish=resolve});
+    await finder.route("**/*",async route=>{
+      const url=route.request().url();
+      assert(url.startsWith(site));
+      const file=path.resolve(local,url.slice(site.length)||"index.html");
+      assert(file.startsWith(local+path.sep));
+      if(file.endsWith("catalog.js")){
+        if(route.request().resourceType()==="script")
+          return route.fulfill({contentType:"text/javascript",body:"window.CATALOG="+JSON.stringify(fixture)+";"});
+        await ready;
+      }
+      await route.fulfill({path:file});
+    });
+    await finder.goto(site+"#find?region=NA&q=bugs+life");
+    await finder.waitForSelector('#games [data-game="7"]',{timeout:3000});
+    publish();
+    await finder.waitForSelector("#games [data-game]",{state:"detached",timeout:3500});
+    assert.equal(await finder.inputValue("#search"),"bugs life");
+    assert(await finder.isDisabled("#randomGame"));
+    const openNA=snapshot.games.filter(g=>g.region==="NA" && !g.projects.length).length;
+    assert.equal(parseInt(await finder.innerText('#finderRegions [data-region="NA"] .regionNumbers span:last-child')),openNA);
+    console.log("Passed Pages subpath, stale tab refresh, preserved search, game URL and finder refresh.");
   } finally { await browser.close() }
 })().catch(e=>{console.error(e);process.exitCode=1});

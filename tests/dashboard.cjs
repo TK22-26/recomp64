@@ -92,8 +92,8 @@ async function checkRecentHistory(browser,errors){
       if(await toggle.getAttribute("aria-expanded")==="false")await toggle.click();
       await body.waitFor({state:"visible"});
     };
-    const games=await p.evaluate(()=>window.CATALOG.games.map(({id,title,year,projects})=>({
-      id,title,year,hasRecomp:projects.some(x=>x.kind==="recomp"),listed:projects.length>0
+    const games=await p.evaluate(()=>window.CATALOG.games.map(({id,title,year,region,projects})=>({
+      id,title,year,region,hasRecomp:projects.some(x=>x.kind==="recomp"),listed:projects.length>0
     })));
     assert.equal(games.length,388);
     const groups={
@@ -101,10 +101,24 @@ async function checkRecentHistory(browser,errors){
       gap:games.filter(g=>g.listed&&!g.hasRecomp),
       recomp:games.filter(g=>g.hasRecomp)
     };
-    const candidates=games.filter(g=>!g.hasRecomp);
+    const candidates=groups.open;
     const years=[...new Set(games.map(g=>g.year))].sort();
     const byYear=year=>candidates.filter(g=>g.year===year);
     const count=async btn=>Number(await btn.locator("strong").textContent());
+    const shuffle=p.locator("#shuffle");
+    const checkPicker=async(results,label)=>{
+      const eligible=results.filter(g=>!g.listed);
+      assert.equal(await shuffle.isDisabled(),eligible.length<2,label+" shuffle availability");
+      if(!eligible.length){
+        assert.equal(await pick.count(),0,label+" must not suggest an existing project");
+        assert(await p.locator("#suggestion [data-find]").isVisible(),label+" open games shortcut");
+        return;
+      }
+      const id=Number(await pick.getAttribute("data-pick-id"));
+      const game=eligible.find(g=>g.id===id);
+      assert(game,label+" must suggest a game in these results with zero projects");
+      return game;
+    };
     const checkResults=async(expected,label)=>{
       assert.equal(parseInt(await p.textContent("#results"),10),expected.length,label+" result count");
       const ids=await p.locator("#games [data-game]").evaluateAll(els=>els.map(el=>Number(el.dataset.game)));
@@ -114,6 +128,7 @@ async function checkRecentHistory(browser,errors){
     };
 
     await expand();
+    await checkPicker(games,"First visit");
     const latest=await p.evaluate(()=>{
       const {games,firstSeen,launched}=window.CATALOG;
       return games.flatMap(g=>g.projects.filter(project=>!project.unavailable).map(project=>({
@@ -144,6 +159,7 @@ async function checkRecentHistory(browser,errors){
 
     // Registered and automatically matched projects use their actual types on cards.
     await p.fill("#search","a bugs life");
+    await checkPicker(games.filter(g=>g.id===7),"A Bug's Life");
     const bug=p.locator("article").filter({has:p.locator('[data-game="7"]')});
     assert.equal(await bug.locator(".badge.decomp").innerText(),"Decomp");
     await p.click("#list");
@@ -158,7 +174,11 @@ async function checkRecentHistory(browser,errors){
     await p.click("#grid");
     assert.equal(await p.evaluate(()=>window.CATALOG.games[6].projects.some(x=>
       x.repo==="RetroReversing/a-bugs-life-n64-decomp" && x.kind==="decomp" && !x.lead)),true);
-    await p.fill("#search","");
+    await p.click("#suggestion [data-find]");
+    await p.waitForSelector("#finderRegions");
+    assert.equal(await p.locator("#games [data-game]").count(),groups.open.length);
+    assert.equal(await p.locator("#games .badge:not(.open)").count(),0);
+    await p.click("#home");
 
     // The charts describe the full catalog even after a narrow search and region filter.
     await p.click("#filter");
@@ -174,7 +194,19 @@ async function checkRecentHistory(browser,errors){
       await button.press("Enter");
       assert.equal(await p.inputValue("#search"),"");
       await checkResults(expected,key);
+      await checkPicker(expected,key);
       assert.equal(await recent.isVisible(),!!latest);
+    }
+    for(const code of ["NA","JP","PAL"]){
+      const expected=games.filter(g=>g.region===code);
+      const reported=expected.filter(g=>g.listed).length;
+      const button=p.locator(`#regionsPanel [data-region="${code}"]`);
+      assert.equal(Number(await button.locator(".regionName b").textContent()),expected.length);
+      assert.equal(parseInt(await button.locator(".regionNumbers span:first-child").textContent()),reported);
+      assert.equal(parseInt(await button.locator(".regionNumbers span:last-child").textContent()),expected.length-reported);
+      await button.click();
+      await checkResults(expected,code+" region");
+      await checkPicker(expected,code+" region");
     }
     for(const year of years){
       await expand();
@@ -184,6 +216,11 @@ async function checkRecentHistory(browser,errors){
       if(expected.length){
         await bar(year).click();
         await checkResults(expected,String(year));
+        await checkPicker(expected,String(year));
+        if(await shuffle.isEnabled()){
+          await shuffle.click();
+          await checkPicker(expected,year+" after Shuffle");
+        }
       }
     }
     await expand();
@@ -191,13 +228,10 @@ async function checkRecentHistory(browser,errors){
     await checkResults(candidates,"All candidates");
     await p.click("#home");
     await expand();
-    const first=Number(await pick.getAttribute("data-pick-id"));
-    assert(candidates.some(g=>g.id===first));
-    await p.locator("#shuffle").press("Enter");
-    const second=Number(await pick.getAttribute("data-pick-id"));
-    assert.notEqual(first,second);
-    const chosen=candidates.find(g=>g.id===second);
-    assert(chosen,"Shuffled pick must be a candidate");
+    const first=await checkPicker(games,"Full catalog");
+    await shuffle.press("Enter");
+    const chosen=await checkPicker(games,"Full catalog after Shuffle");
+    assert.notEqual(first.id,chosen.id);
     await pick.click();
     await p.waitForSelector("dialog[open]");
     assert.equal(await p.textContent("#panelTitle"),chosen.title);
@@ -205,7 +239,7 @@ async function checkRecentHistory(browser,errors){
     await p.waitForSelector("dialog",{state:"hidden"});
     console.log("Dashboard counts, filtering, candidate selection, keyboard and saved view passed.");
 
-    const panels={coverage:coverage("open"),years:bar(1999),pick};
+    const panels={coverage:coverage("open"),regions:p.locator('#regionsPanel [data-region="NA"]'),years:bar(1999),pick};
     for(const width of [320,360,390,480,620,760,761,820,930,1024,1200,1440,1920]){
       await p.setViewportSize({width,height:880});
       await expand();

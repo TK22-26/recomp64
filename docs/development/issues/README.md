@@ -13,8 +13,20 @@ The [first release](https://github.com/TK22-26/recomp64/commit/e9e2afe4df78a5396
 | [Automatic project types](#automatic-project-types) | Misleading badge on game cards | Released and checked on Pages |
 | [Dashboard counts and listing dates](#dashboard-counts-and-listing-dates) | Incomplete candidate count and misleading dates | Released and checked on Pages |
 | [Published asset check](#published-asset-check) | Single HTTP 503 during verification | Passed on repeat, cause unknown |
+| [Finder eligibility](#finder-eligibility) | Games with work shown as suggestions | Passed locally, pending live verification |
+| [Search focus after closing details](#search-focus-after-closing-details) | Keyboard navigation interrupted | Passed locally, pending live verification |
 
 The [dashboard release](https://github.com/TK22-26/recomp64/commit/4900678a0ea7beb04a536ff36574a09cc0264f52) reached [Pages](https://github.com/TK22-26/recomp64/actions/runs/49137332767) on December 13, 2026. The published snapshot retained the 344 launch listings and the first addition. Live checks covered the type, owner and repository on [A Bug's Life](https://tk22-26.github.io/recomp64/#game/a-bugs-life), the chart filters, recently added navigation, 388 game dialogs and images, 345 repository links in the page markup, 13 dashboard widths and 15 catalog widths. Additional listing navigation used isolated browser data because only one addition had been published.
+
+## Finder eligibility
+
+On [the first dashboard](https://github.com/TK22-26/recomp64/commit/4900678a0ea7beb04a536ff36574a09cc0264f52), searching for A Bug's Life could suggest a game with a registered decompilation. This was a medium-impact discovery issue. The picker allowed decompilations and ports if it found no recompilation. The year chart included 48 titles with other work alongside 208 with no project. The new rule requires an empty project list, including when an entry is archived, unavailable or matched by title. The general catalog still needs to show all 388 games.
+
+Local [finder checks](../../../tests/finder.cjs) compare every game ID with the games that have no project records. The [dashboard tests](../../../tests/dashboard.cjs) check A Bug's Life, status groups, regional counts, years and Shuffle. An initial regional test read an entire button instead of its numeric child. Targeting the individual labels fixed the test. In the checked snapshot, 133 North American, 68 Japan-only and seven PAL games without a North American release qualified. Private and undiscovered work can still be missed.
+
+## Search focus after closing details
+
+During Chromium checks of the new dashboard, pressing / just after closing a game intermittently lost focus. This was a low-severity keyboard defect. The [previous hosted version](https://github.com/TK22-26/recomp64/commit/4900678a0ea7beb04a536ff36574a09cc0264f52) lost focus on all 15 attempts when the shortcut was dispatched during the history change. The asynchronous dialog close listener restored the previous link even when the user had already moved focus. [The listener](../../../site/app.js) now restores focus only if the dialog is closed and focus is on the body. All 15 local attempts retained search focus. The sequence is covered by the [browser checks](../../../tests/browser.cjs).
 
 ## Published asset check
 
