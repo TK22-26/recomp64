@@ -1,6 +1,6 @@
 """Reject incomplete or stale deployment artifacts."""
 from datetime import datetime, timezone
-from refresh import SITE, KINDS, REPO, load_inventory, history, read_snapshot
+from refresh import BOARD_PAGE, SITE, KINDS, REPO, load_inventory, history, read_snapshot
 
 
 def require(ok, message):
@@ -17,15 +17,25 @@ def validate():
     require(len(games) == 388, "Partial catalog")
     public = set()
     for item, g in zip(load_inventory(), games, strict=True):
-        require(item.pop("projects") == [] and item == {k:v for k,v in g.items() if k != "projects"}, "Inventory drift")
+        require(item.pop("projects") == [] and item == {k:v for k,v in g.items() if k not in ("projects", "board")},
+                "Inventory drift")
+        if "board" in g:
+            require(BOARD_PAGE.fullmatch(g["board"]), "Invalid recomp.fyi game link")
         art = SITE / "assets" / "covers" / (str(g["id"]) + ".webp")
         require(art.read_bytes()[8:12] == b"WEBP", str(art))
         names = set()
+        ids = set()
         for p in g["projects"]:
             name = p["repo"].lower()
-            require(REPO.fullmatch(name) and name not in names and p["kind"] in KINDS, name)
+            require(REPO.fullmatch(name) and name not in names, name)
+            kinds = [p["kind"], *p.get("additionalKinds", [])]
+            require(kinds == [k for k in KINDS if k in kinds], f"Invalid project types for {name}")
+            if "source" in p:
+                require(p["source"] == "recomp.fyi" and p.get("lead") and not p.get("unavailable"), name)
             names.add(name)
             if not p.get("unavailable"):
+                require(p["repoId"] not in ids, f"Duplicate GitHub identity for {name}")
+                ids.add(p["repoId"])
                 public.add(name)
             for t in p.get("tasks", []):
                 require(t["number"] > 0 and t["title"], name)

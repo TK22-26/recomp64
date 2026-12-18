@@ -36,7 +36,7 @@ async function checkRecentHistory(browser,errors){
           data.firstSeen[id+":"+repoId]=at(age);
         }
         // Same timestamp, different game IDs. The shared repo has distinct dates per game.
-        add(332,1001,"team/renamed-project",12);
+        add(332,1001,"team/renamed-project",12,{kind:"decomp",additionalKinds:["port"],lead:true,source:"recomp.fyi"});
         add(181,1002,"team/shared",12,{lead:true});
         add(150,1002,"team/shared",36);
         add(387,1003,"team/launch-project",72);
@@ -55,6 +55,14 @@ async function checkRecentHistory(browser,errors){
     assert.equal(await page.innerText('article:has([data-game="181"]) .badges'),"Recomp");
     await older.press("Enter");
     assert.equal(await current(),"332");
+    assert.deepEqual(await page.locator("#recentGame .badge").allTextContents(),["Decomp","Port"]);
+    const dual=page.locator('article:has([data-game="332"])');
+    assert.deepEqual(await dual.locator(".badges .badge").allTextContents(),["Decomp","Port"]);
+    assert.match(await dual.innerText(),/1 project\b/);
+    assert.deepEqual(await page.evaluate(()=>{
+      const g=window.CATALOG.games[331];
+      return [g.stars,g.linked.length,g.gap,g.open];
+    }),[1,1,true,false]);
     assert(await newer.isEnabled());
     await older.click();
     assert.equal(await current(),"150");
@@ -63,6 +71,10 @@ async function checkRecentHistory(browser,errors){
     assert.equal(await current(),"332");
     await page.click("#recentGame");
     await page.waitForSelector('dialog[open] a[href="https://github.com/team/renamed-project"]');
+    assert.equal(await page.locator("dialog a.repo").count(),1);
+    assert.deepEqual(await page.locator("dialog h3 .badge").allTextContents(),["Decomp","Port"]);
+    assert.match(await page.innerText("dialog"),/Found via recomp\.fyi/);
+    assert.doesNotMatch(await page.innerText("dialog"),/Matched by title/);
     await page.keyboard.press("Escape");
     await page.waitForSelector("dialog",{state:"hidden"});
     await newer.click();
@@ -93,7 +105,7 @@ async function checkRecentHistory(browser,errors){
       await body.waitFor({state:"visible"});
     };
     const games=await p.evaluate(()=>window.CATALOG.games.map(({id,title,year,region,projects})=>({
-      id,title,year,region,hasRecomp:projects.some(x=>x.kind==="recomp"),listed:projects.length>0
+      id,title,year,region,hasRecomp:projects.some(x=>x.kind==="recomp" || x.additionalKinds?.includes("recomp")),listed:projects.length>0
     })));
     assert.equal(games.length,388);
     const groups={

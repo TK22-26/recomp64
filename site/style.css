@@ -169,6 +169,7 @@ ul{margin:0;padding:0;list-style:none}
 .activity a{margin-left:auto}
 .details small{display:block}
 .fineprint{margin-top:23px;font-size:12px;color:var(--muted)}
+.fineprint a{white-space:nowrap}
 .toast:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 20px;border-radius:8px;z-index:3;white-space:nowrap;font-size:14px}
 
 @media(max-width:1190px){
@@ -487,7 +488,7 @@ ul{margin:0;padding:0;list-style:none}
 .listing strong,.listingOwner{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .listing strong{font-size:14px;font-weight:620;letter-spacing:-.025em}
 .listingOwner,#recentGame time,#recentNav{color:var(--muted);font-size:12.5px}
-.listingType{flex:none}
+.listingType{display:flex;align-items:center;gap:7px;flex:none}
 .listingOwner{margin-left:-7px}
 #recentGame time{flex:none;margin-left:auto}
 #recentGame:hover strong{text-decoration:underline;text-underline-offset:3px}
@@ -517,7 +518,7 @@ ul{margin:0;padding:0;list-style:none}
   #recentNav:not([hidden]){grid-row:1;grid-column:2;font-size:11px}
   #recentItem{grid-row:2;grid-column:1/-1}
   #recentGame .boxart{width:50px}
-  #recentGame time,.listingOwner,.listingType{font-size:11px}
+  #recentGame time,.listingOwner,.listingType .badge{font-size:11px}
   #recentGame svg{display:none}
   .listing{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 5px}
   .listing strong{grid-column:1/-1;font-size:13px}

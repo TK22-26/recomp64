@@ -42,7 +42,10 @@ const root=process.env.CATALOG_URL||pathToFileURL(path.resolve("site/index.html"
     });
     assert.equal(afterClose,"search");
     await p.fill("#search","TK22-26");
-    assert.equal(await gameCount(),2);
+    const owned=await p.evaluate(()=>window.CATALOG.games.filter(g=>
+      g.projects.some(project=>project.repo.toLowerCase().startsWith("tk22-26/"))).map(g=>g.id));
+    assert.deepEqual((await p.locator("article [data-game]").evaluateAll(els=>els.map(el=>Number(el.dataset.game))))
+      .sort((a,b)=>a-b),owned);
     await click('[data-game="150"]');
     await p.waitForSelector('dialog a[href="https://github.com/TK22-26/JetForceGemini-Recomp"]');
     const deep=p.url();
@@ -58,6 +61,23 @@ const root=process.env.CATALOG_URL||pathToFileURL(path.resolve("site/index.html"
     await p.waitForSelector("dialog[open]");
     await click(".close");
     await p.waitForSelector("dialog",{state:"hidden"});
+    for(const [id,repo,types,board] of [
+      [3,"TK22-26/PetalPact64",["recomp"]],
+      [292,"TK22-26/Caper64",["decomp","port"],"scooby-doo-classic-creep-capers-n64"],
+      [387,"damobeanrod/yoshis-story-recomp",["recomp"],"yoshis-story-n64"]
+    ]){
+      await p.fill("#search",repo);
+      assert.equal(await gameCount(),1,repo);
+      for(const kind of types)assert(await p.locator("article .badge."+kind).isVisible());
+      await click('[data-game="'+id+'"]');
+      await p.waitForSelector("dialog[open]");
+      const link=p.locator('dialog a[href="https://github.com/'+repo+'"]');
+      assert.equal(await link.count(),1);
+      const section=link.locator("xpath=ancestor::section");
+      for(const kind of types)assert(await section.locator("h3 .badge."+kind).isVisible());
+      if(board)assert(await p.locator('dialog a[href="https://recomp.fyi/game/'+board+'"]').isVisible());
+      await close();
+    }
     await p.fill("#search","pokemon");
     assert(await gameCount()>=4);
     await p.fill("#search","bomBerMAN 64");
@@ -102,11 +122,18 @@ const root=process.env.CATALOG_URL||pathToFileURL(path.resolve("site/index.html"
         const modal=document.querySelector('dialog[open]');
         if(!modal || modal.querySelector('h2').textContent!==game.title)throw Error(element.hash);
         if(modal.querySelector("details")) throw Error("Unexpected detail footer on "+element.hash);
-        const types=new Set(game.projects.map(project=>project.kind));
-        if(modal.querySelectorAll("section h3 .badge").length!==types.size) throw Error("Missing project type "+element.hash);
+        const types=new Set(game.projects.flatMap(p=>[p.kind,...(p.additionalKinds||[])]));
+        const labels=new Set([...modal.querySelectorAll("section h3 .badge")].map(el=>el.textContent.toLowerCase()));
+        if(types.size!==labels.size||[...types].some(k=>!labels.has(k)))throw Error("Wrong project types "+element.hash);
+        if(game.board && modal.querySelector(".fineprint a").href!=="https://recomp.fyi"+game.board)
+          throw Error("Wrong board link "+element.hash);
         for(const project of game.projects){
           if(project.unavailable)continue;
-          if(![...modal.querySelectorAll("a")].some(a=>a.href==="https://github.com/"+project.repo)) throw Error(project.repo);
+          const repos=[...modal.querySelectorAll("a")].filter(a=>a.href==="https://github.com/"+project.repo);
+          if(repos.length!==1)throw Error(project.repo);
+          const label=repos[0].closest("li").textContent;
+          if(label.includes("Found via recomp.fyi")!==(project.source==="recomp.fyi") ||
+             label.includes("Matched by title")!==Boolean(project.lead&&!project.source))throw Error("Wrong source "+project.repo);
           links++;
         }
         const img=modal.querySelector('img');

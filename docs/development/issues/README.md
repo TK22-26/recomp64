@@ -8,6 +8,7 @@ The [first release](https://github.com/TK22-26/recomp64/commit/e9e2afe4df78a5396
 | --- | --- | --- |
 | [Controller cable and dot pattern](#controller-cable) | Visible header defect | Released and visually verified on Pages |
 | [Matching and search](#title-matching) | Missed or ambiguous project links | Released and tested |
+| [Discovery from recomp.fyi](#discovery-from-recompfyi) | Nicknames, missing platform tags and repositories with two project types | Implemented and tested locally |
 | [Coverage and update limits](#coverage) | Possible false openings and stale data | Ongoing limitation |
 | [Project classification](#project-classification) | Mismatched project types | Released and checked on all 388 game pages |
 | [Automatic project types](#automatic-project-types) | Misleading badge on game cards | Released and checked on Pages |
@@ -56,11 +57,25 @@ The initial discovery test for Bomberman 64 returned no match. The matcher consu
 
 The local preview also logged a failed cross-origin font preload under the file protocol. Removing that redundant preload retained local font loading and cleared the console. See [backend tests](../../../tests/test_refresh.py) and [browser checks](../../../tests/browser.cjs).
 
+## Discovery from recomp.fyi
+
+The [previous refresh](https://github.com/TK22-26/recomp64/blob/70aeba3529b68bd16f6888474f9abd82e41a4f5f/tools/refresh.py) could finish successfully and miss a project. GitHub search had to return the repository, its name had to contain the full title and a recognized suffix, and the metadata had to identify the platform. The link to recomp.fyi was only for visitors.
+
+The [refresh](../../../tools/refresh.py) now checks the board's project index on every build. Its recent feed rotates too quickly for backfilling older projects. The index supplies the N64 game and project type. The refresh checks GitHub for repository identity, availability and supporting evidence. The [workflow summary](../../../.github/workflows/catalog.yml) separates uncertain suggestions from public listings. An unreadable or unexpectedly small index stops publication.
+
+Three checks illustrate why both the board and the registry matter.
+
+- [Caper64's manifest](https://github.com/TK22-26/Caper64/blob/HEAD/.recomp.json) confirms both a decompilation and a port. The catalog shows both badges with a single repository link and a single first listing date.
+- [Damo's Yoshi's Story](https://github.com/damobeanrod/yoshis-story-recomp#readme) has a matching name but no platform in the GitHub description or topics at the time of review. [Its board page](https://recomp.fyi/game/yoshis-story-n64) supplies the N64 association.
+- [PetalPact64's build notes](https://github.com/TK22-26/PetalPact64#build-from-source) describe the game-specific compiler. The board had no matching entry during review. The [registry](../../../data/projects.txt) preserves all three independently checked projects.
+
+[Backend tests](../../../tests/test_refresh.py) exercise discovery of Caper64 and Damo's project without registry entries or GitHub search hits. [Browser checks](../../../tests/browser.cjs) verify links, labels and project types. A repository with several roles contributes one set of stars and tasks per game and appears once per game in the list of recent additions.
+
 ## Coverage
 
 A missing tracker entry can make a game look unclaimed. The initial inventory identified 221 candidates. Additional public repositories were found, including Chopper Attack, Shadow Man and Wheel of Fortune. The catalog preserves a distinction between a possible opening and an unassigned task explicitly tagged by a repository. An owner account can represent multiple contributors. This is a discovery index, with no build or playability testing.
 
-GitHub search cannot establish absence. An automatically detected lead may disappear from later searches. Review and register it before treating it as permanent. If GitHub is unavailable or responds with a partial result, the workflow stops before deployment. The last site stays available and displays its check time. GitHub's inactivity policy and scheduling delays are described in the [operating notes](../../../README.md#refresh). The local data fetch and [simulated hosted refresh](../../../tests/hosted.cjs) have been exercised.
+Discovery cannot establish absence. An automatically detected lead may disappear from later searches. Review and register it before treating it as permanent. If GitHub is unavailable or responds with a partial result, the workflow stops before deployment. The last site stays available and displays its check time. GitHub's inactivity policy and scheduling delays are described in the [operating notes](../../../README.md#refresh). The local data fetch and [simulated hosted refresh](../../../tests/hosted.cjs) have been exercised.
 
 ## Project classification
 

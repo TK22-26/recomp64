@@ -29,6 +29,8 @@
   });
   const region = {NA: "North America", JP: "Japan only", PAL: "PAL, no NA release"};
   const types = {recomp:"Recomp",decomp:"Decomp",port:"Port"};
+  const projectKinds = p => [p.kind,...(p.additionalKinds || [])];
+  const badge = k => `<span class="badge ${k}">${types[k]}</span>`;
   const labels = {all:"All games",tracked:"With projects",open:"Open candidates", gap:"Other work only", help:"Help wanted"};
   const panel = $("panel");
   if (window.CATALOG?.games?.length !== 388) {
@@ -46,7 +48,8 @@
       if (stamp>catalog.launched) p.added=stamp;
     }
     g.owners = unique(g.linked.map(p => p.repo.split("/")[0]));
-    g.kinds = Object.keys(types).filter(k => g.projects.some(p => p.kind === k));
+    const kinds = new Set(g.projects.flatMap(projectKinds));
+    g.kinds = Object.keys(types).filter(k => kinds.has(k));
     g.open = g.projects.length === 0;
     g.gap = !g.open && !g.kinds.includes("recomp");
     g.help = g.linked.reduce((n,p)=>n+(p.tasks?.length || 0),0);
@@ -124,7 +127,7 @@
   function badges(g) {
     if(g.open) return '<span class="badge open">Open candidate</span>';
     if(!g.linked.length) return '<span class="badge unavailable">Unavailable</span>';
-    return g.kinds.map(k=>`<span class="badge ${k}">${types[k]}</span>`).join("");
+    return g.kinds.map(badge).join("");
   }
   function bookmark(g, full=false) {
     const on = saved.has(g.id);
@@ -242,7 +245,7 @@
           ${covers(g)}
           <div class="listing">
             <strong title="${esc(g.title)}">${esc(g.title)}</strong>
-            <span class="listingType badge ${p.kind}">${types[p.kind]}</span>
+            <span class="listingType">${projectKinds(p).map(badge).join("")}</span>
             <span class="listingOwner" title="${esc(p.repo)}">by ${esc(p.repo.split("/")[0])}</span>
           </div>
           <time datetime="${esc(p.added)}" title="First listed ${fmt(p.added,true)}">${fmt(p.added)}</time>
@@ -534,7 +537,7 @@
     if(p.unavailable) return `<li><b>${esc(p.repo)}</b><small>Previously listed · Repository unavailable</small></li>`;
     const issues=ext(url+"/issues?q="+encodeURIComponent('is:open is:issue no:assignee'),"Unassigned issues");
     return `<li>${heading}<div class="activity">
-      ${p.lead?'<span>Matched by title</span>':""}
+      ${p.lead?`<span>${p.source==="recomp.fyi"?"Found via recomp.fyi":"Matched by title"}</span>`:""}
       ${p.archived?"<strong>Archived</strong>":""}
       ${p.added?`<span>Listed ${fmt(p.added)}</span>`:""}
       ${p.pushed?`<span>Pushed ${fmt(p.pushed)}</span>`:""}
@@ -547,13 +550,19 @@
     document.title=g.title+" · Recomp64";
     const term=g.title.replace(" (Japan, 2001)","").split(" (")[0];
     const search="https://github.com/search?type=repositories&q="+encodeURIComponent('"'+term+'" N64');
-    const info=g.open?"No public project was found in the sources checked. Search alternate titles and confirm with the community before starting.":
+    const info=g.open?"No project is listed here yet. Search alternate titles and confirm with the community before starting.":
       "Check the repositories for current plans and unassigned issues. Contact the team before taking on work.";
     const tasks=g.linked.flatMap(p=>(p.tasks || []).map(t=>`<li>${ext("https://github.com/"+p.repo+"/issues/"+t.number,t.title,"repo")}<small>${esc(p.repo)} #${t.number}</small></li>`)).join("");
-    const blocks=Object.entries(types).map(([key,name])=>{
-      const items=g.projects.filter(p=>p.kind===key);
-      return items.length?`<section><h3><span class="badge ${key}">${name}</span> ${items.length}</h3><ul>${items.map(project).join("")}</ul></section>`:"";
-    }).join("");
+    // A decomp and its source port can share a single repository.
+    const groups=new Map();
+    for(const p of g.projects){
+      const key=projectKinds(p).join(" ");
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(p);
+    }
+    const blocks=[...groups.values()]
+      .sort(([a],[b])=>g.kinds.indexOf(a.kind)-g.kinds.indexOf(b.kind))
+      .map(items=>`<section><h3>${projectKinds(items[0]).map(badge).join("")} ${items.length}</h3><ul>${items.map(project).join("")}</ul></section>`).join("");
     show(`<div class="gameHead">${covers(g)}<div><div class="meta">${g.year} · ${esc(region[g.region])}</div><h2 id="panelTitle">${esc(g.title)}</h2>
       <div class="headControls">${bookmark(g,true)}<button data-copy class="control" aria-label="${location.protocol==="file:"?"Copy game title":"Copy link to this game"}">${icon("link")}${location.protocol==="file:"?"Copy title":"Copy link"}</button></div>
     </div></div>
@@ -561,7 +570,7 @@
     <p>${info}</p>${ext(search,"Search GitHub")}</div>
     ${tasks?`<section class="tasks"><h3>Help wanted · ${count(g.help,"unassigned issue")}</h3><ul>${tasks}</ul></section>`:""}
     ${blocks}
-    <div class="fineprint">Checked ${fmt(checked,true)} · ${ext("https://recomp.fyi/games/n64","N64 tracker")}</div>`,"details");
+    <div class="fineprint">Checked ${fmt(checked,true)} · ${ext("https://recomp.fyi"+(g.board||"/games/n64"),g.board?"View game on recomp.fyi":"N64 games on recomp.fyi")}</div>`,"details");
   }
   function route() {
     const g=games.find(v=>"#game/"+v.slug===location.hash);
@@ -588,10 +597,11 @@
       <p><b>Help wanted</b> includes open, unassigned GitHub issues with a “help wanted” or “good first issue” label. Check that a task is still available before contributing.</p>
       <h3>How the data updates</h3>
       <p><b>Recently added</b> shows the last ten project listings added since launch. The date records when a project first appeared here for that game. Renames, transfers and new commits keep the original listing date.</p>
-      <p>Each refresh checks public GitHub repositories and looks for new matches by N64 title. This snapshot links ${n} distinct repositories. “Matched by title” means the project type comes from the repository name and the match is automatic. GitHub owners can be organizations, and push dates alone cannot establish playability or ongoing work.</p>
+      <p>Each refresh checks the project registry, N64 listings on ${ext("https://recomp.fyi/games/n64","recomp.fyi")} and GitHub search. “Found via recomp.fyi” identifies automatic matches checked against GitHub. “Matched by title” identifies automatic matches based on the repository name and an N64 reference.</p>
+      <p>This snapshot links ${n} distinct repositories. A repository with multiple project types counts once per game. GitHub owners can be organizations, and push dates alone cannot establish playability or ongoing work.</p>
       <p>Most starred ranks games by the combined stars of their linked repositories. Priority picks include ten games to explore. Saved games stay in this browser.</p>
       <h3>Sources &amp; credits</h3>
-      <p>Project activity and open issues come from ${ext("https://github.com/","GitHub")}. Explore more projects at ${ext("https://recomp.fyi/games/n64","recomp.board")}, ${ext("https://recompendium.com/en/consola/n64/","Recompendium")} and ${ext("https://recomplauncher.com/","RecompLauncher")}.</p>
+      <p>Project activity and open issues come from ${ext("https://github.com/","GitHub")}. Explore more projects at ${ext("https://recompendium.com/en/consola/n64/","Recompendium")} and ${ext("https://recomplauncher.com/","RecompLauncher")}.</p>
       <p>Controller photo by ${ext("https://commons.wikimedia.org/wiki/File:N64-Controller-Gray.jpg","Evan-Amos")}. Box thumbnails via ${ext("https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64","Libretro")}. Artwork and trademarks belong to their respective owners. Unaffiliated with Nintendo.</p>`,"about");
   }
   function save(id) {

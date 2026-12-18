@@ -32,10 +32,10 @@ jobs:
           curl --fail --silent --show-error --retry 3 --max-time 30 \
             "https://tk22-26.github.io/recomp64/catalog.js?run=${{ github.run_id }}-${{ github.run_attempt }}" \
             --output "$RUNNER_TEMP/previous.js"
-      - name: Read public project and issue data
+      - name: Discover projects on recomp.fyi and GitHub and check open issues
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/refresh.py --previous "$RUNNER_TEMP/previous.js"
+        run: python tools/refresh.py --previous "$RUNNER_TEMP/previous.js" --review "$GITHUB_STEP_SUMMARY"
       - name: Validate the new snapshot
         run: |
           node --check site/app.js
